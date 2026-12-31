@@ -89,6 +89,7 @@ code,.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.inf
 .cats{grid-template-columns:repeat(3,1fr)}.kit{grid-template-columns:1fr 1fr;row-gap:32px}.kit article:nth-child(3){padding-left:0;border:0}.calc{grid-template-columns:1fr 1fr}.calc>img{max-width:300px;justify-self:center}.calc>:last-child{grid-column:1/-1}
 .row{grid-template-columns:minmax(0,1fr) 44px;gap:10px 14px}.row .val{grid-column:1/-1;grid-row:2}.row .c{grid-column:1/-1;grid-row:3;flex-direction:row-reverse;justify-content:flex-end;gap:18px}.row .keep{grid-row:1;grid-column:2}.faq .w{grid-template-columns:1fr}}
 @media(max-width:560px){.bar.scroll{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:3px 20px 8px;scrollbar-width:none}.cats button{padding:4px 12px 12px;font-size:15px}.cats img{width:68px;height:68px}.cats{gap:8px}.find{flex:1 1 100%}.kit,.calc{grid-template-columns:1fr}.kit article{padding:0;border:0}.calc>img{max-width:230px;order:-1;justify-self:start}.belt span{height:64px;padding:0 18px}.go{padding-inline:18px}.cta .go{flex:1 1 auto}.info,.act{padding-inline:20px}.me span span{display:none}.lang>svg:first-of-type{display:none}.lang select{width:132px;padding-left:14px;text-overflow:ellipsis}}
+@media(max-width:380px){.me>span{display:none}}
 @media(max-width:359px){.me>span{display:none}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cats button{min-width:0;overflow-wrap:anywhere}}
 .hero{isolation:isolate}#flow{position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none}
 html{background:var(--bg)}body{background:none}#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -100,20 +101,69 @@ html{background:var(--bg)}body{background:none}#sky{position:fixed;inset:0;width
 @keyframes ring{from{opacity:0;transform:scale(.55) rotate(-24deg)}}@keyframes pop{from{opacity:0;transform:scale(.2)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}}
 @media(max-width:760px){dialog.big[open]{display:block}.big #stage{min-height:0;height:min(270px,36vh)}.big #stage>img{height:92%}.big #stage .lg{width:72px;height:72px;border-radius:18px;font-size:34px}.big #stage .lg img{width:40px;height:40px}.big .info{padding:24px 22px 16px}.big .info .v{margin:16px 0 10px}.big .act{padding:0 22px 22px}.big .x{color:#d5d5da}.big .x:hover{background:#fff2;color:#fff}}
 @media(prefers-reduced-motion:reduce){.big #stage>*,.big #info,.big .act{animation:none!important}}
+/* ---- Rasadgoh: chegirma, solishtirish, kabinet ---- */
+.off{display:inline-flex;align-items:center;margin-left:8px;padding:1px 8px;border-radius:99px;font-size:13.5px;font-weight:600;letter-spacing:0;line-height:1.5;color:#1a0f00;background:var(--sun);vertical-align:2px;white-space:nowrap}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border:1px solid var(--ctl);border-radius:10px;background:var(--up);font-weight:500;text-decoration:none;white-space:nowrap}.hbtn:hover{background:var(--up2)}.hbtn svg{width:19px;flex:none}
+.cmpbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:24px 0 14px}.cmpbar label:not(.find){display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;cursor:pointer}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{font-weight:500;color:var(--mute);font-size:14px;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}.tbl tr:hover td{background:var(--up)}.tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tbl small{display:block;color:var(--mute);font-size:13px}
+.tbl th button{font-weight:500;color:inherit;padding:0;display:inline-flex;align-items:center;gap:6px;min-height:32px}.tbl th button:hover,.tbl th[aria-sort] button{color:var(--ink)}.tbl th button::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);opacity:0}.tbl th[aria-sort=ascending] button::after{opacity:1;transform:translateY(2px) rotate(-135deg)}.tbl th[aria-sort=descending] button::after{opacity:1;transform:translateY(-2px) rotate(45deg)}
+.tbl .mdl{display:flex;align-items:center;gap:12px;min-width:200px}.tbl .mdl .lg{width:34px;height:34px;border-radius:9px}.tbl .mdl .lg img{width:21px;height:21px}.tbl .mdl button{font-weight:600;text-align:left;padding:0}.tbl .mdl button:hover{color:var(--pop)}.tbl .rg{color:var(--pop);font-weight:600}
+.fnote{color:var(--mute);font-size:14px;margin-top:16px;max-width:90ch}
+.in-app main{display:none}
+.app{padding-block:28px 72px}
+.demo{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border:1px dashed var(--ctl);border-radius:12px;color:var(--mute);font-size:14.5px;margin-bottom:26px}.demo svg{width:19px;flex:none;margin-top:2px;color:var(--pop)}
+.appw{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+.side{position:sticky;top:88px;display:grid;gap:2px}.side a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:500;white-space:nowrap}.side a:hover{background:var(--up);color:var(--ink)}.side a[aria-current=page]{background:var(--up2);color:var(--ink);box-shadow:inset 2px 0 0 var(--sun)}.side svg{width:18px;flex:none}.side hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+#view{min-width:0}#view>*{animation:rise .45s cubic-bezier(.16,1,.3,1) both}#view.still>*{animation:none}.grid4.hm{grid-template-columns:1.4fr 1fr 1fr 1fr}
+.vh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}.vh h2:focus{outline:0}.vh p{color:var(--mute);margin-top:6px;max-width:62ch}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--up);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}.mt{margin-top:16px}
+.card h3{font-size:14.5px;font-weight:500;color:var(--mute)}.card h3.t{font-size:17px;color:var(--ink);font-weight:600;margin-bottom:12px}.card p{color:var(--mute);font-size:14px;margin-top:4px}.card .big{font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.2;margin-top:6px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.card .big.o{color:var(--pop)}.card .go{margin-top:14px;min-height:44px}
+.alert{padding:12px 16px;border-radius:12px;border:1px solid var(--sun);color:var(--ink);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.alert a{color:var(--pop);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;min-width:0}.bars i{display:block;width:100%;max-width:34px;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--hot),var(--sun));transform-origin:bottom}.bars span{font-size:12px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.bars i{animation:grow .8s cubic-bezier(.16,1,.3,1) both}}@keyframes grow{from{transform:scaleY(0)}}
+.st{display:inline-block;font-size:13px;font-weight:500;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}.st.mute{color:var(--mute)}
+.fld{display:grid;gap:6px;min-width:0}.fld>span{font-size:14px;color:var(--mute)}.inp{width:100%;height:48px;background:var(--bg);border:1px solid var(--ctl);border-radius:11px;padding:0 14px}.inp::placeholder{color:var(--mute);opacity:1}select.inp{appearance:auto}
+.row2{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.row2 .fld{flex:1 1 240px}.err{color:var(--bad);font-size:15px;margin-top:8px}.err:empty{display:none}.okm{color:var(--ok);font-size:15px;margin-top:8px}.okm:empty{display:none}
+.once{border:1px solid var(--sun);box-shadow:0 0 0 4px #ffa42e1f;animation:rise .5s cubic-bezier(.16,1,.3,1) both}.once code{display:block;font-size:14.5px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-wrap:anywhere;user-select:all}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.chatw{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:340px;max-height:min(60vh,560px);overflow:auto;padding:18px;background:var(--up);border:1px solid var(--line);border-radius:14px}
+.msg{max-width:min(82%,620px);padding:11px 15px;border-radius:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.msg.u{align-self:flex-end;background:var(--up2)}.msg.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}.msg.e{align-self:flex-start;border:1px solid var(--bad);color:var(--bad);background:transparent}.msg small{display:block;color:var(--mute);font-size:13px;margin-top:6px;white-space:normal}.msg b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:2px}
+.msg.live::after{content:"";display:inline-block;width:8px;height:1.1em;margin-left:2px;vertical-align:-3px;background:var(--sun);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.chat .empty{margin:auto;color:var(--mute);text-align:center;max-width:36ch}
+.send{display:flex;gap:10px;margin-top:12px}.send textarea{flex:1;min-width:0;min-height:52px;max-height:180px;resize:vertical;background:var(--bg);border:1px solid var(--ctl);border-radius:11px;padding:13px 14px;line-height:1.45}.send .go{align-self:flex-end}
+.hint{color:var(--mute);font-size:14px;margin-top:8px}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pk .card{display:flex;flex-direction:column}.pk .card .big{font-size:26px}.pk .bon{color:var(--pop);font-weight:600;margin-top:4px}.pk .bon.n{color:var(--mute);font-weight:400}.pk .go{margin-top:auto}.pk .card p{margin-bottom:14px}
+.amts{display:flex;flex-wrap:wrap;gap:8px}.amts button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--ctl);font-size:15px;white-space:nowrap}.amts button:hover{background:var(--up2)}.amts [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
+.sumt{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px 16px;margin-top:6px}.sumt dt{color:var(--mute)}.sumt dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.sumt .tot{color:var(--pop);font-weight:600;font-size:19px}
+.steps{display:grid;gap:10px;padding-left:22px;color:var(--mute)}.steps li::marker{color:var(--pop);font-weight:600}
+.msgbox{width:100%;min-height:150px;margin-top:8px;background:var(--bg);border:1px solid var(--ctl);border-radius:11px;padding:12px;line-height:1.5;resize:vertical}
+pre.code{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-top:10px;white-space:pre}
+.codeh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}.codeh .bar{margin:0}.codeh .bar button{min-height:38px;padding:0 14px}
+.sw{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}.sw+.sw{border-top:1px solid var(--line)}
+.danger{border-color:#ff9b8755}.go.bad{background:transparent;color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}.go.bad:hover{background:#ff9b871a}
+.toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translateX(-50%);padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:500;box-shadow:0 12px 40px #0008;animation:rise .4s cubic-bezier(.16,1,.3,1) both;max-width:calc(100% - 32px)}
+dialog.ask{width:min(440px,100% - 28px)}.ask form{padding:26px}.ask h2{font-size:22px;padding-right:20px}.ask p{color:var(--mute);margin-top:8px}.ask .stack{grid-template-columns:1fr 1fr}
+.gone{display:grid;justify-items:start;gap:12px;padding:40px 0}
+@media(max-width:940px){.appw{grid-template-columns:1fr;gap:18px}.side{position:static;display:flex;overflow-x:auto;gap:6px;margin-inline:-20px;padding:2px 20px 6px;scrollbar-width:none}.side a{border:1px solid var(--ctl);border-radius:99px;min-height:42px;padding:0 14px}.side a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}.side svg,.side hr{display:none}.grid4,.grid4.hm,.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.grid4 .wide{grid-column:1/-1}.chatw{grid-template-columns:1fr}}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.grid4 .wide{grid-column:1/-1}.pk{grid-template-columns:1fr 1fr}.hbtn span{display:none}.hbtn,.mode{width:40px;padding:0}.tools{gap:6px}.lang select{width:130px;padding:0 28px 0 12px;font-size:15px}.lang::after{right:12px}.me{gap:8px}.tbl .co{display:none}.tbl .mdl{min-width:150px}.msg{max-width:92%}.ask .stack{grid-template-columns:1fr}.send{flex-direction:column}.send .go{align-self:stretch}}
+@media(prefers-reduced-motion:reduce){#view>*,.once,.toast{animation:none!important}.msg.live::after{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <header><div class="w">
   <a class="me" href="./"><img src="img/icon.svg" width="36" height="36" alt=""><span>Rasadgoh<span>AI API router</span></span></a>
-  <div class="tools"><button class="mode" id="mode" type="button"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7z"/></svg></button>
+  <div class="tools"><a class="hbtn" id="cab" href="#/kabinet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span data-i="cab"></span></a><button class="mode" id="mode" type="button"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7z"/></svg></button>
   <label class="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c6 6 6 13 0 19-6-6-6-13 0-19z"/></svg><select id="lang"></select></label></div>
 </div></header>
 <main>
 <section class="w hero">
   <div><h1 id="h1"></h1><p class="lead" data-i="lead"></p>
     <div class="cta"><button class="go" id="cta" type="button" data-i="cta"></button><a class="go alt" href="#all" data-i="browse"></a></div>
-    <p class="meta"><b id="n1"></b> · <span id="n2"></span></p></div>
+    <p class="meta"><b id="n1"></b> · <span id="n2"></span><br><b id="n3"></b></p></div>
   <div class="show" id="gate"><img src="img/gate.webp" width="660" height="850" alt="" fetchpriority="high" draggable="false"></div>
   <canvas id="flow" aria-hidden="true"></canvas>
 </section>
@@ -126,12 +176,24 @@ html{background:var(--bg)}body{background:none}#sky{position:fixed;inset:0;width
   <div class="none" id="none" hidden><img src="img/broken.webp" alt="" loading="lazy" width="620" height="620"><p data-i="empty"></p><button class="go alt" id="reset" type="button" data-i="reset"></button></div>
   <div class="more"><button class="go alt" id="more" type="button"></button></div>
 </section>
+<section class="w sec" id="narxlar">
+  <div class="head"><div><h2 data-i="cmph"></h2><p class="sub" id="cmpl"></p></div></div>
+  <div class="cmpbar"><label class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="cq" type="search" autocomplete="off"></label><label><input type="checkbox" id="conly"><span data-i="cmpo"></span></label></div>
+  <div class="scrollx"><table class="tbl" id="cmp"><thead><tr></tr></thead><tbody></tbody></table></div>
+  <p class="none" id="cnone" hidden data-i="cmpe"></p>
+  <div class="more"><button class="go alt" id="cmore" type="button"></button></div>
+  <p class="fnote" id="formula"></p>
+</section>
 <section class="kits"><div class="w sec"><h2 data-i="kits"></h2><div class="kit" id="kit"></div></div></section>
-<section class="w sec calc"><div><h2 data-i="calc"></h2><p data-i="calcl"></p><p data-i="note"></p></div>
+<section class="w sec calc" id="hisob"><div><h2 data-i="calc"></h2><p data-i="calcl"></p><p data-i="note"></p></div>
   <img src="img/som.webp" alt="" loading="lazy" width="581" height="444">
   <div><div id="rows"></div><div class="sum"><span data-i="total"></span><output id="sum"></output></div></div></section>
 <section class="faq sec"><div class="w"><h2 data-i="faq"></h2><div id="faq"></div></div></section>
 </main>
+<section class="w app" id="app" hidden aria-live="off">
+  <p class="demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><span data-i="demo_note"></span></p>
+  <div class="appw"><nav class="side" id="side"></nav><div id="view"></div></div>
+</section>
 <footer><div class="w"><a href="./"><img src="img/icon.svg" width="24" height="24" alt="">Rasadgoh</a><p data-i="foot"></p></div></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
@@ -140,110 +202,119 @@ html{background:var(--bg)}body{background:none}#sky{position:fixed;inset:0;width
   <div id="info"></div>
   <div class="act">
     <div id="s1"><p class="step"></p><h2 data-i="s1h" tabindex="-1"></h2><p data-i="s1p"></p>
-      <div class="stack"><span id="signup"></span><button class="go alt" type="button" data-step="2"><span data-i="next"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>
+      <div class="stack"><span id="signup"></span><a class="go alt" href="#/kabinet" data-close data-i="demo_open"></a><button class="orig" type="button" data-step="2"><span data-i="next"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>
     <div id="s2" hidden><p class="step"></p><h2 data-i="s2h" tabindex="-1"></h2><p data-i="s2p"></p>
       <div class="pay" aria-hidden="true"><span>Uzcard</span><span>Humo</span></div>
       <div class="stack"><button class="go" type="button" data-step="3"><span data-i="next"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button><button class="orig" type="button" data-step="1" data-i="back"></button></div></div>
     <div id="s3" hidden><p class="step"></p><h2 data-i="s3h" tabindex="-1"></h2><p data-i="s3p"></p>
       <textarea id="code0" class="code" lang="en" spellcheck="false" readonly></textarea>
-      <div class="stack" style="margin-top:0"><button class="go alt" type="button" data-copy="code0" data-i="copy"></button><button class="go" type="button" data-all data-i="browse"></button><button class="orig" type="button" data-step="2" data-i="back"></button></div></div>
+      <div class="stack" style="margin-top:0"><button class="go alt" type="button" data-copy="code0" data-i="copy"></button><a class="go" href="#/kabinet/kalitlar" data-close data-i="s3k"></a><button class="orig" type="button" data-all data-i="browse"></button><button class="orig" type="button" data-step="2" data-i="back"></button></div></div>
     <div id="s4" hidden></div>
   </div>
 </dialog>
 
+<dialog id="ask" class="ask" aria-labelledby="askh"><form method="dialog"><h2 id="askh"></h2><p id="askp"></p><div class="stack"><button class="go" value="ok" id="askok"></button><button class="go alt" value="no" id="askno"></button></div></form></dialog>
 <script src="i18n.js"></script>
 <script src="models-i18n.js"></script>
 <script>
 {
 /* ====== SHU YERDA OʻZGARTIRING ======
    APP_URL: roʻyxatdan oʻtish sahifasi. Boʻsh qolsa, tugma "tez orada" holatida koʻrinadi.
-   API_URL: kod namunalaridagi API manzili.
+   API_URL: kod namunalari va hujjatlardagi API manzili (hozircha namunaviy).
+   TELEGRAM_USERNAME: balansni toʻldirish uchun Telegram akkaunt yoki bot (@ belgisisiz, masalan 'rasadgoh_bot'). Boʻsh qolsa, Telegram tugmasi oʻchiq turadi.
+   MARKUP, UZS: narx formulasi. Rasadgoh narxi = asos narx (USD / 1M token) × MARKUP × UZS, 10 soʻmgacha yuqoriga yaxlitlanadi.
+     Narxlar build vaqtida hisoblanib, models roʻyxatidagi p maydoniga yozilgan; bu ikki qiymat sahifadagi izoh va chegirma hisobi uchun.
    UPDATED: narxlar sanasi. */
 const APP_URL = '';
 const API_URL = 'https://api.rasadgoh.uz/v1';
+const TELEGRAM_USERNAME = '';
+const MARKUP = 1.5, UZS = 12000;
 const UPDATED = '2026-12-31';
 /* ==================================== */
 /* MODELS:START */
-/* p: [kirish, chiqish] soʻm / 1M token = OpenRouter narxi × CBU kursi 12303.85 (31.12.2026). x: kontekst (token).
+/* p: [kirish, chiqish] soʻm / 1M token = asos narx (b, USD) × 1.5 × 12000 soʻm/USD, 10 soʻmgacha yuqoriga yaxlitlangan.
+   b: asos narx, USD / 1M token. bs: 'n' = NaraRouter roʻyxat narxi (router.bynara.id/api/pricing, IDR → USD: 18498.6 Nara kursi), 'l' = Nara'da yoʻq, OpenRouter roʻyxat narxi.
+   o: rasmiy narx, USD / 1M token (model egasining standart tarifi; os: manba provayder). o boʻlmasa rasmiy narx nomaʼlum. Maʼlumotlar 31.12.2026 holatiga.
+   x: kontekst (token).
    m: qabul qiladi (t matn, i rasm, f fayl, a ovoz, v video) · out: beradi · c: toifalar · l: logotip (kompaniyanikidan farq qilsa) */
 const CO = {openai:{n:"OpenAI",l:'openai'},anthropic:{n:"Anthropic",l:'claude-color'},google:{n:"Google",l:'gemini-color'},xai:{n:"SpaceXSI",l:'grok'},deepseek:{n:"DeepSeek",l:'deepseek-color'},meta:{n:"Meta",l:'meta-color'},mistral:{n:"Mistral AI",l:'mistral-color'},qwen:{n:"Alibaba Qwen",l:'qwen-color'},moonshot:{n:"Moonshot AI",l:'kimi-color'},zai:{n:"Z.ai",l:'zai'},minimax:{n:"MiniMax",l:'minimax-color'},amazon:{n:"Amazon",l:'aws-color'},cohere:{n:"Cohere",l:'cohere-color'},nvidia:{n:"NVIDIA",l:'nvidia-color'},perplexity:{n:"Perplexity",l:'perplexity-color'}};
 const models = [
- {k:"gpt-6.3-astra",id:"openai/gpt-6.3-astra",n:"GPT-6.3 Astra",co:'openai',p:[98431,492154],x:1050000,m:'fita',out:'t',c:["think", "code", "media"]},
- {k:"gpt-6.2-astra",id:"openai/gpt-6.2-astra",n:"GPT-6.2 Astra",co:'openai',p:[98431,492154],x:1050000,m:'fit',out:'t',c:["think", "code"]},
- {k:"gpt-6.2-sol",id:"openai/gpt-6.2-sol",n:"GPT-6.2 Sol",co:'openai',p:[24608,123038],x:1050000,m:'fit',out:'t',c:["chat", "code"]},
- {k:"gpt-6.1-terra",id:"openai/gpt-6.1-terra",n:"GPT-6.1 Terra",co:'openai',p:[12304,61519],x:1050000,m:'fit',out:'t',c:["chat"]},
- {k:"gpt-6-luna",id:"openai/gpt-6-luna",n:"GPT-6 Luna",co:'openai',p:[1230,6152],x:1050000,m:'fit',out:'t',c:["fast", "chat"]},
- {k:"gpt-5.3-codex",id:"openai/gpt-5.3-codex",n:"GPT-5.3-Codex",co:'openai',p:[21532,172254],x:400000,m:'tif',out:'t',c:["code"]},
- {k:"gpt-5.4-image-2",id:"openai/gpt-5.4-image-2",n:"GPT-5.4 Image 2",co:'openai',p:[98431,184558],x:272000,m:'itf',out:'it',c:["media"]},
- {k:"gpt-audio",id:"openai/gpt-audio",n:"GPT Audio",co:'openai',p:[30760,123038],x:128000,m:'ta',out:'ta',c:["media"]},
- {k:"gpt-oss-120b",id:"openai/gpt-oss-120b",n:"gpt-oss-120b",co:'openai',p:[1107,4429],x:131072,m:'t',out:'t',c:["open", "fast"]},
- {k:"gpt-oss-20b",id:"openai/gpt-oss-20b",n:"gpt-oss-20b",co:'openai',p:[369,1600],x:131072,m:'t',out:'t',c:["open", "fast"]},
- {k:"claude-fable-5.2",id:"anthropic/claude-fable-5.2",n:"Claude Fable 5.2",co:'anthropic',p:[98431,492154],x:1000000,m:'tif',out:'t',c:["think", "code"]},
- {k:"claude-opus-5.6",id:"anthropic/claude-opus-5.6",n:"Claude Opus 5.6",co:'anthropic',p:[49215,246077],x:1000000,m:'tif',out:'t',c:["think", "code"]},
- {k:"claude-sonnet-5.6",id:"anthropic/claude-sonnet-5.6",n:"Claude Sonnet 5.6",co:'anthropic',p:[24608,123038],x:1000000,m:'tif',out:'t',c:["code", "chat"]},
- {k:"claude-haiku-5.5",id:"anthropic/claude-haiku-5.5",n:"Claude Haiku 5.5",co:'anthropic',p:[1230,6152],x:1000000,m:'tif',out:'t',c:["fast", "chat"]},
- {k:"claude-opus-5.5",id:"anthropic/claude-opus-5.5",n:"Claude Opus 5.5",co:'anthropic',p:[49215,246077],x:1000000,m:'tif',out:'t',c:["think", "code"]},
- {k:"claude-sonnet-5.5",id:"anthropic/claude-sonnet-5.5",n:"Claude Sonnet 5.5",co:'anthropic',p:[24608,123038],x:1000000,m:'tif',out:'t',c:["chat", "code"]},
- {k:"claude-haiku-4.5",id:"anthropic/claude-haiku-4.5",n:"Claude Haiku 4.5",co:'anthropic',p:[12304,61519],x:200000,m:'tif',out:'t',c:["chat"]},
- {k:"gemini-4-argon",id:"google/gemini-4-argon",n:"Gemini 4 Argon",co:'google',p:[49215,246077],x:1048576,m:'afitv',out:'t',c:["think", "media"]},
- {k:"gemini-4-carbon",id:"google/gemini-4-carbon",n:"Gemini 4 Carbon",co:'google',p:[49215,246077],x:1048576,m:'afitv',out:'t',c:["think", "code", "media"]},
- {k:"gemini-4-neon",id:"google/gemini-4-neon",n:"Gemini 4 Neon",co:'google',p:[36912,184558],x:1048576,m:'afitv',out:'t',c:["code"]},
- {k:"gemini-helium",id:"google/gemini-helium",n:"Gemini Helium",co:'google',p:[18456,92279],x:1048576,m:'afitv',out:'t',c:["chat", "media"]},
- {k:"gemini-4-hydrogen",id:"google/gemini-4-hydrogen",n:"Gemini 4 Hydrogen",co:'google',p:[18456,92279],x:1048576,m:'afitv',out:'t',c:["chat", "code"]},
- {k:"gemini-3.5-flash-lite",id:"google/gemini-3.5-flash-lite",n:"Gemini 3.5 Flash Lite",co:'google',p:[3691,30760],x:1048576,m:'tivfa',out:'t',c:["fast", "media"]},
- {k:"gemini-nano-banana-3",id:"google/gemini-nano-banana-3",n:"Nano Banana 3",co:'google',p:[18456,92279],x:131072,m:'it',out:'it',c:["media"]},
- {k:"gemma-4-31b-it",id:"google/gemma-4-31b-it",n:"Gemma 4 31B",co:'google',p:[972,1624],x:262144,m:'itv',out:'t',c:["open", "fast"],l:'gemma-color'},
- {k:"gemma-4-26b-a4b-it",id:"google/gemma-4-26b-a4b-it",n:"Gemma 4 26B A4B ",co:'google',p:[560,2719],x:262144,m:'itv',out:'t',c:["open", "fast"],l:'gemma-color'},
- {k:"grok-4.7",id:"x-ai/grok-4.7",n:"Grok 4.7",co:'xai',p:[24608,73823],x:500000,m:'tif',out:'t',c:["think", "code"]},
- {k:"grok-4.6",id:"x-ai/grok-4.6",n:"Grok 4.6",co:'xai',p:[24608,73823],x:500000,m:'tif',out:'t',c:["code", "chat"]},
- {k:"grok-4.3",id:"x-ai/grok-4.3",n:"Grok 4.3",co:'xai',p:[15380,30760],x:1000000,m:'tif',out:'t',c:["think"]},
- {k:"grok-4.20",id:"x-ai/grok-4.20",n:"Grok 4.20",co:'xai',p:[15380,30760],x:2000000,m:'tif',out:'t',c:["think"]},
- {k:"deepseek-v4-pro-0813",id:"deepseek/deepseek-v4-pro-0813",n:"DeepSeek V4 Pro 0813",co:'deepseek',p:[16241,48723],x:1048576,m:'t',out:'t',c:["think", "code"]},
- {k:"deepseek-v4-pro",id:"deepseek/deepseek-v4-pro",n:"DeepSeek V4 Pro",co:'deepseek',p:[15995,31990],x:1048576,m:'t',out:'t',c:["think"]},
- {k:"deepseek-v4.1-flash-1214",id:"deepseek/deepseek-v4.1-flash-1214",n:"DeepSeek V4.1 Flash 1214",co:'deepseek',p:[1846,7382],x:1048576,m:'ti',out:'t',c:["code", "fast"]},
- {k:"deepseek-v4.1-flash",id:"deepseek/deepseek-v4.1-flash",n:"DeepSeek V4.1 Flash",co:'deepseek',p:[615,2953],x:1048576,m:'ti',out:'t',c:["fast"]},
- {k:"deepseek-v3.2",id:"deepseek/deepseek-v3.2",n:"DeepSeek V3.2",co:'deepseek',p:[3199,4675],x:163840,m:'t',out:'t',c:["open", "fast"]},
- {k:"deepseek-r1-0528",id:"deepseek/deepseek-r1-0528",n:"DeepSeek R1 0528",co:'deepseek',p:[6152,26453],x:163840,m:'t',out:'t',c:["think", "open"]},
- {k:"muse-wonder",id:"meta/muse-wonder",n:"Muse Wonder",co:'meta',p:[49215,246077],x:1048576,m:'tivfa',out:'t',c:["think", "media"]},
- {k:"muse-spark-1.3",id:"meta/muse-spark-1.3",n:"Muse Spark 1.3",co:'meta',p:[15380,52291],x:1048576,m:'tivf',out:'t',c:["code", "think"]},
- {k:"muse-spark-open",id:"meta/muse-spark-open",n:"Muse Spark Open",co:'meta',p:[15380,52291],x:1048576,m:'tivfa',out:'t',c:["code", "open"]},
- {k:"muse-glimmer-1.5",id:"meta/muse-glimmer-1.5",n:"Muse Glimmer 1.5",co:'meta',p:[3691,14765],x:1048576,m:'tiv',out:'t',c:["open", "fast"]},
- {k:"muse-ember-1.1",id:"meta/muse-ember-1.1",n:"Muse Ember 1.1",co:'meta',p:[861,4306],x:1048576,m:'tivfa',out:'t',c:["fast", "code"]},
- {k:"llama-4-maverick",id:"meta-llama/llama-4-maverick",n:"Llama 4 Maverick",co:'meta',p:[4306,12304],x:524288,m:'ti',out:'t',c:["open", "chat"]},
- {k:"mistral-large-4-0",id:"mistralai/mistral-large-4-0",n:"Mistral Large 4",co:'mistral',p:[8613,25838],x:1048576,m:'ti',out:'t',c:["think", "code"]},
- {k:"mistral-medium-3-5",id:"mistralai/mistral-medium-3-5",n:"Mistral Medium 3.5",co:'mistral',p:[18456,92279],x:262144,m:'tif',out:'t',c:["chat"]},
- {k:"mistral-small-2603",id:"mistralai/mistral-small-2603",n:"Mistral Small 4",co:'mistral',p:[1846,7382],x:262144,m:'ti',out:'t',c:["chat", "fast"]},
- {k:"mistral-5-flash",id:"mistralai/mistral-5-flash",n:"Mistral 5 Flash",co:'mistral',p:[1034,2953],x:1048576,m:'ti',out:'t',c:["fast"]},
- {k:"mistral-5-nano",id:"mistralai/mistral-5-nano",n:"Mistral 5 Nano",co:'mistral',p:[517,1476],x:1048576,m:'ti',out:'t',c:["fast"]},
- {k:"voxtral-small-24b-2507",id:"mistralai/voxtral-small-24b-2507",n:"Voxtral Small 24B",co:'mistral',p:[1230,3691],x:32768,m:'taf',out:'t',c:["media"]},
- {k:"qwen3.8-max-prime",id:"qwen/qwen3.8-max-prime",n:"Qwen3.8 Max Prime",co:'qwen',p:[49215,147646],x:1000000,m:'tiv',out:'t',c:["think"]},
- {k:"qwen4-max",id:"qwen/qwen4-max",n:"Qwen4 Max",co:'qwen',p:[17533,52599],x:1000000,m:'tiv',out:'t',c:["think", "code"]},
- {k:"qwen3.7-plus",id:"qwen/qwen3.7-plus",n:"Qwen3.7 Plus",co:'qwen',p:[3937,15749],x:1000000,m:'ti',out:'t',c:["chat"]},
- {k:"qwen3.8-flash",id:"qwen/qwen3.8-flash",n:"Qwen3.8 Flash",co:'qwen',p:[1846,5783],x:1000000,m:'tiv',out:'t',c:["fast", "chat"]},
- {k:"qwen3.8-omni-flash",id:"qwen/qwen3.8-omni-flash",n:"Qwen3.8 Omni Flash",co:'qwen',p:[1846,5783],x:1000000,m:'tiav',out:'t',c:["media", "fast"]},
- {k:"qwen4-35b-a3b",id:"qwen/qwen4-35b-a3b",n:"Qwen4 35B A3B",co:'qwen',p:[246,1846],x:1048576,m:'tiv',out:'t',c:["open", "fast"]},
- {k:"kimi-k3.1-pro",id:"moonshotai/kimi-k3.1-pro",n:"Kimi K3.1 Pro",co:'moonshot',p:[3691,98431],x:1048576,m:'tiv',out:'t',c:["think", "open"]},
- {k:"kimi-k3.2-flash",id:"moonshotai/kimi-k3.2-flash",n:"Kimi K3.2 Flash",co:'moonshot',p:[3691,14765],x:1048576,m:'tiv',out:'t',c:["fast"]},
- {k:"kimi-k2.7-code",id:"moonshotai/kimi-k2.7-code",n:"Kimi K2.7 Code",co:'moonshot',p:[7751,43063],x:262144,m:'ti',out:'t',c:["code"]},
- {k:"glm-5.4",id:"z-ai/glm-5.4",n:"GLM 5.4",co:'zai',p:[17225,54137],x:1048576,m:'tiv',out:'t',c:["think", "code"]},
- {k:"glm-5.3-prime",id:"z-ai/glm-5.3-prime",n:"GLM 5.3 Prime",co:'zai',p:[20670,64964],x:1000000,m:'t',out:'t',c:["think"]},
- {k:"glm-5v-turbo",id:"z-ai/glm-5v-turbo",n:"GLM 5V Turbo",co:'zai',p:[14765,49215],x:202752,m:'itv',out:'t',c:["media", "code"]},
- {k:"glm-5.3-flash",id:"z-ai/glm-5.3-flash",n:"GLM 5.3 Flash",co:'zai',p:[923,3076],x:1048576,m:'tiv',out:'t',c:["fast"]},
- {k:"minimax-m4",id:"minimax/minimax-m4",n:"MiniMax M4",co:'minimax',p:[9843,38142],x:1048576,m:'tiv',out:'t',c:["think", "open"]},
- {k:"minimax-m3",id:"minimax/minimax-m3",n:"MiniMax M3",co:'minimax',p:[3691,14765],x:1048576,m:'tiv',out:'t',c:["chat"]},
- {k:"minimax-m3.1-flash",id:"minimax/minimax-m3.1-flash",n:"MiniMax M3.1 Flash",co:'minimax',p:[923,3691],x:1048576,m:'tiv',out:'t',c:["fast"]},
- {k:"ergo-1.0",id:"amazon/ergo-1.0",n:"Amazon Ergo",co:'amazon',p:[12304,36912],x:1048576,m:'t',out:'t',c:["think", "code", "open"]},
- {k:"nova-2-lite-v1",id:"amazon/nova-2-lite-v1",n:"Nova 2 Lite",co:'amazon',p:[4060,33836],x:1000000,m:'tivf',out:'t',c:["fast", "chat"],l:'nova-color'},
- {k:"command-a-plus",id:"cohere/command-a-plus",n:"Command A+",co:'cohere',p:[3691,18456],x:192000,m:'ti',out:'t',c:["chat"]},
- {k:"command-a",id:"cohere/command-a",n:"Command A",co:'cohere',p:[30760,123038],x:256000,m:'t',out:'t',c:["open", "chat"]},
- {k:"nemotron-3-ultra-550b-a55b",id:"nvidia/nemotron-3-ultra-550b-a55b",n:"Nemotron 3 Ultra",co:'nvidia',p:[3691,14765],x:262144,m:'t',out:'t',c:["think", "open"]},
- {k:"nemotron-3.5-super-vl",id:"nvidia/nemotron-3.5-super-vl",n:"Nemotron 3.5 Super VL",co:'nvidia',p:[1846,5783],x:1048576,m:'tiv',out:'t',c:["open", "fast", "media"]},
- {k:"sonar-pro-search",id:"perplexity/sonar-pro-search",n:"Sonar Pro Search",co:'perplexity',p:[36912,184558],x:200000,m:'ti',out:'t',c:["think"]},
- {k:"sonar",id:"perplexity/sonar",n:"Sonar",co:'perplexity',p:[12304,12304],x:127072,m:'ti',out:'t',c:["chat", "fast"]}
+ {k:"gpt-6.3-astra",id:"openai/gpt-6.3-astra",n:"GPT-6.3 Astra",co:'openai',p:[7300,26760],b:[0.405436,1.4866],bs:'n',o:[8.0,40.0],os:"OpenAI",x:1050000,m:'fita',out:'t',c:["think", "code", "media"]},
+ {k:"gpt-6.2-astra",id:"openai/gpt-6.2-astra",n:"GPT-6.2 Astra",co:'openai',p:[144000,720000],b:[8.0,40.0],bs:'l',o:[8.0,40.0],os:"OpenAI",x:1050000,m:'fit',out:'t',c:["think", "code"]},
+ {k:"gpt-6.2-sol",id:"openai/gpt-6.2-sol",n:"GPT-6.2 Sol",co:'openai',p:[2240,8280],b:[0.124334,0.459494],bs:'n',o:[2.0,10.0],os:"OpenAI",x:1050000,m:'fit',out:'t',c:["chat", "code"]},
+ {k:"gpt-6.1-terra",id:"openai/gpt-6.1-terra",n:"GPT-6.1 Terra",co:'openai',p:[1120,4140],b:[0.0621668,0.229747],bs:'n',o:[1.0,5.0],os:"OpenAI",x:1050000,m:'fit',out:'t',c:["chat"]},
+ {k:"gpt-6-luna",id:"openai/gpt-6-luna",n:"GPT-6 Luna",co:'openai',p:[370,980],b:[0.0202718,0.0540581],bs:'n',o:[0.1,0.5],os:"OpenAI",x:1050000,m:'fit',out:'t',c:["fast", "chat"]},
+ {k:"gpt-5.3-codex",id:"openai/gpt-5.3-codex",n:"GPT-5.3-Codex",co:'openai',p:[31500,252000],b:[1.75,14.0],bs:'l',o:[1.75,14.0],os:"OpenAI",x:400000,m:'tif',out:'t',c:["code"]},
+ {k:"gpt-5.4-image-2",id:"openai/gpt-5.4-image-2",n:"GPT-5.4 Image 2",co:'openai',p:[144000,270000],b:[8.0,15.0],bs:'l',o:[8.0,15.0],os:"OpenAI",x:272000,m:'itf',out:'it',c:["media"]},
+ {k:"gpt-audio",id:"openai/gpt-audio",n:"GPT Audio",co:'openai',p:[45000,180000],b:[2.5,10.0],bs:'l',o:[2.5,10.0],os:"OpenAI",x:128000,m:'ta',out:'ta',c:["media"]},
+ {k:"gpt-oss-120b",id:"openai/gpt-oss-120b",n:"gpt-oss-120b",co:'openai',p:[1620,6480],b:[0.09,0.36],bs:'l',x:131072,m:'t',out:'t',c:["open", "fast"]},
+ {k:"gpt-oss-20b",id:"openai/gpt-oss-20b",n:"gpt-oss-20b",co:'openai',p:[540,2340],b:[0.03,0.13],bs:'l',x:131072,m:'t',out:'t',c:["open", "fast"]},
+ {k:"claude-fable-5.2",id:"anthropic/claude-fable-5.2",n:"Claude Fable 5.2",co:'anthropic',p:[144000,720000],b:[8.0,40.0],bs:'l',o:[8.0,40.0],os:"Anthropic",x:1000000,m:'tif',out:'t',c:["think", "code"]},
+ {k:"claude-opus-5.6",id:"anthropic/claude-opus-5.6",n:"Claude Opus 5.6",co:'anthropic',p:[7180,31010],b:[0.398585,1.72263],bs:'n',o:[4.0,20.0],os:"Anthropic",x:1000000,m:'tif',out:'t',c:["think", "code"]},
+ {k:"claude-sonnet-5.6",id:"anthropic/claude-sonnet-5.6",n:"Claude Sonnet 5.6",co:'anthropic',p:[3590,17940],b:[0.199292,0.996461],bs:'n',o:[2.0,10.0],os:"Anthropic",x:1000000,m:'tif',out:'t',c:["code", "chat"]},
+ {k:"claude-haiku-5.5",id:"anthropic/claude-haiku-5.5",n:"Claude Haiku 5.5",co:'anthropic',p:[1310,6450],b:[0.0724641,0.358022],bs:'n',o:[0.1,0.5],os:"Anthropic",x:1000000,m:'tif',out:'t',c:["fast", "chat"]},
+ {k:"claude-opus-5.5",id:"anthropic/claude-opus-5.5",n:"Claude Opus 5.5",co:'anthropic',p:[10700,34720],b:[0.594227,1.92834],bs:'n',o:[4.0,20.0],os:"Anthropic",x:1000000,m:'tif',out:'t',c:["think", "code"]},
+ {k:"claude-sonnet-5.5",id:"anthropic/claude-sonnet-5.5",n:"Claude Sonnet 5.5",co:'anthropic',p:[5250,26250],b:[0.291667,1.45833],bs:'n',o:[2.0,10.0],os:"Anthropic",x:1000000,m:'tif',out:'t',c:["chat", "code"]},
+ {k:"claude-haiku-4.5",id:"anthropic/claude-haiku-4.5",n:"Claude Haiku 4.5",co:'anthropic',p:[18000,90000],b:[1.0,5.0],bs:'l',o:[1.0,5.0],os:"Anthropic",x:200000,m:'tif',out:'t',c:["chat"]},
+ {k:"gemini-4-argon",id:"google/gemini-4-argon",n:"Gemini 4 Argon",co:'google',p:[72000,360000],b:[4.0,20.0],bs:'l',o:[4.0,20.0],os:"Google",x:1048576,m:'afitv',out:'t',c:["think", "media"]},
+ {k:"gemini-4-carbon",id:"google/gemini-4-carbon",n:"Gemini 4 Carbon",co:'google',p:[29690,145960],b:[1.64889,8.10871],bs:'n',o:[4.0,20.0],os:"Google",x:1048576,m:'afitv',out:'t',c:["think", "code", "media"]},
+ {k:"gemini-4-neon",id:"google/gemini-4-neon",n:"Gemini 4 Neon",co:'google',p:[54000,270000],b:[3.0,15.0],bs:'l',o:[3.0,15.0],os:"Google AI Studio",x:1048576,m:'afitv',out:'t',c:["code"]},
+ {k:"gemini-helium",id:"google/gemini-helium",n:"Gemini Helium",co:'google',p:[7330,34700],b:[0.407147,1.92762],bs:'n',o:[1.5,7.5],os:"Google",x:1048576,m:'afitv',out:'t',c:["chat", "media"]},
+ {k:"gemini-4-hydrogen",id:"google/gemini-4-hydrogen",n:"Gemini 4 Hydrogen",co:'google',p:[27000,135000],b:[1.5,7.5],bs:'l',o:[1.5,7.5],os:"Google",x:1048576,m:'afitv',out:'t',c:["chat", "code"]},
+ {k:"gemini-3.5-flash-lite",id:"google/gemini-3.5-flash-lite",n:"Gemini 3.5 Flash Lite",co:'google',p:[5400,45000],b:[0.3,2.5],bs:'l',o:[0.3,2.5],os:"Google AI Studio",x:1048576,m:'tivfa',out:'t',c:["fast", "media"]},
+ {k:"gemini-nano-banana-3",id:"google/gemini-nano-banana-3",n:"Nano Banana 3",co:'google',p:[27000,135000],b:[1.5,7.5],bs:'l',o:[1.5,7.5],os:"Google",x:131072,m:'it',out:'it',c:["media"]},
+ {k:"gemma-4-31b-it",id:"google/gemma-4-31b-it",n:"Gemma 4 31B",co:'google',p:[1430,2380],b:[0.079,0.132],bs:'l',x:262144,m:'itv',out:'t',c:["open", "fast"],l:'gemma-color'},
+ {k:"gemma-4-26b-a4b-it",id:"google/gemma-4-26b-a4b-it",n:"Gemma 4 26B A4B ",co:'google',p:[820,3980],b:[0.0455,0.221],bs:'l',o:[0.15,0.6],os:"Google",x:262144,m:'itv',out:'t',c:["open", "fast"],l:'gemma-color'},
+ {k:"grok-4.7",id:"x-ai/grok-4.7",n:"Grok 4.7",co:'xai',p:[3020,6410],b:[0.167308,0.355967],bs:'n',o:[2.0,6.0],os:"xAI",x:500000,m:'tif',out:'t',c:["think", "code"]},
+ {k:"grok-4.6",id:"x-ai/grok-4.6",n:"Grok 4.6",co:'xai',p:[36000,108000],b:[2.0,6.0],bs:'l',o:[2.0,6.0],os:"xAI",x:500000,m:'tif',out:'t',c:["code", "chat"]},
+ {k:"grok-4.3",id:"x-ai/grok-4.3",n:"Grok 4.3",co:'xai',p:[22500,45000],b:[1.25,2.5],bs:'l',o:[1.25,2.5],os:"xAI",x:1000000,m:'tif',out:'t',c:["think"]},
+ {k:"grok-4.20",id:"x-ai/grok-4.20",n:"Grok 4.20",co:'xai',p:[22500,45000],b:[1.25,2.5],bs:'l',o:[1.25,2.5],os:"xAI",x:2000000,m:'tif',out:'t',c:["think"]},
+ {k:"deepseek-v4-pro-0813",id:"deepseek/deepseek-v4-pro-0813",n:"DeepSeek V4 Pro 0813",co:'deepseek',p:[23760,71280],b:[1.32,3.96],bs:'l',o:[0.66,1.98],os:"DeepSeek",x:1048576,m:'t',out:'t',c:["think", "code"]},
+ {k:"deepseek-v4-pro",id:"deepseek/deepseek-v4-pro",n:"DeepSeek V4 Pro",co:'deepseek',p:[23400,46800],b:[1.3,2.6],bs:'l',x:1048576,m:'t',out:'t',c:["think"]},
+ {k:"deepseek-v4.1-flash-1214",id:"deepseek/deepseek-v4.1-flash-1214",n:"DeepSeek V4.1 Flash 1214",co:'deepseek',p:[2140,3680],b:[0.118387,0.20434],bs:'n',o:[0.15,0.6],os:"DeepSeek",x:1048576,m:'ti',out:'t',c:["code", "fast"]},
+ {k:"deepseek-v4.1-flash",id:"deepseek/deepseek-v4.1-flash",n:"DeepSeek V4.1 Flash",co:'deepseek',p:[900,4320],b:[0.05,0.24],bs:'l',x:1048576,m:'ti',out:'t',c:["fast"]},
+ {k:"deepseek-v3.2",id:"deepseek/deepseek-v3.2",n:"DeepSeek V3.2",co:'deepseek',p:[4680,6840],b:[0.26,0.38],bs:'l',x:163840,m:'t',out:'t',c:["open", "fast"]},
+ {k:"deepseek-r1-0528",id:"deepseek/deepseek-r1-0528",n:"DeepSeek R1 0528",co:'deepseek',p:[9000,38700],b:[0.5,2.15],bs:'l',x:163840,m:'t',out:'t',c:["think", "open"]},
+ {k:"muse-wonder",id:"meta/muse-wonder",n:"Muse Wonder",co:'meta',p:[72000,360000],b:[4.0,20.0],bs:'l',o:[4.0,20.0],os:"Meta",x:1048576,m:'tivfa',out:'t',c:["think", "media"]},
+ {k:"muse-spark-1.3",id:"meta/muse-spark-1.3",n:"Muse Spark 1.3",co:'meta',p:[22500,76500],b:[1.25,4.25],bs:'l',o:[1.25,4.25],os:"Meta",x:1048576,m:'tivf',out:'t',c:["code", "think"]},
+ {k:"muse-spark-open",id:"meta/muse-spark-open",n:"Muse Spark Open",co:'meta',p:[22500,76500],b:[1.25,4.25],bs:'l',x:1048576,m:'tivfa',out:'t',c:["code", "open"]},
+ {k:"muse-glimmer-1.5",id:"meta/muse-glimmer-1.5",n:"Muse Glimmer 1.5",co:'meta',p:[5400,21600],b:[0.3,1.2],bs:'l',x:1048576,m:'tiv',out:'t',c:["open", "fast"]},
+ {k:"muse-ember-1.1",id:"meta/muse-ember-1.1",n:"Muse Ember 1.1",co:'meta',p:[1260,6300],b:[0.07,0.35],bs:'l',o:[0.07,0.35],os:"Meta",x:1048576,m:'tivfa',out:'t',c:["fast", "code"]},
+ {k:"llama-4-maverick",id:"meta-llama/llama-4-maverick",n:"Llama 4 Maverick",co:'meta',p:[6300,18000],b:[0.35,1.0],bs:'l',x:524288,m:'ti',out:'t',c:["open", "chat"]},
+ {k:"mistral-large-4-0",id:"mistralai/mistral-large-4-0",n:"Mistral Large 4",co:'mistral',p:[12600,37800],b:[0.7,2.1],bs:'l',o:[0.7,2.1],os:"Mistral",x:1048576,m:'ti',out:'t',c:["think", "code"]},
+ {k:"mistral-medium-3-5",id:"mistralai/mistral-medium-3-5",n:"Mistral Medium 3.5",co:'mistral',p:[27000,135000],b:[1.5,7.5],bs:'l',o:[1.5,7.5],os:"Mistral",x:262144,m:'tif',out:'t',c:["chat"]},
+ {k:"mistral-small-2603",id:"mistralai/mistral-small-2603",n:"Mistral Small 4",co:'mistral',p:[2700,10800],b:[0.15,0.6],bs:'l',o:[0.15,0.6],os:"Mistral",x:262144,m:'ti',out:'t',c:["chat", "fast"]},
+ {k:"mistral-5-flash",id:"mistralai/mistral-5-flash",n:"Mistral 5 Flash",co:'mistral',p:[1520,4320],b:[0.084,0.24],bs:'l',o:[0.084,0.24],os:"Mistral",x:1048576,m:'ti',out:'t',c:["fast"]},
+ {k:"mistral-5-nano",id:"mistralai/mistral-5-nano",n:"Mistral 5 Nano",co:'mistral',p:[230,650],b:[0.0125494,0.0358553],bs:'n',o:[0.042,0.12],os:"Mistral",x:1048576,m:'ti',out:'t',c:["fast"]},
+ {k:"voxtral-small-24b-2507",id:"mistralai/voxtral-small-24b-2507",n:"Voxtral Small 24B",co:'mistral',p:[1800,5400],b:[0.1,0.3],bs:'l',o:[0.1,0.3],os:"Mistral",x:32768,m:'taf',out:'t',c:["media"]},
+ {k:"qwen3.8-max-prime",id:"qwen/qwen3.8-max-prime",n:"Qwen3.8 Max Prime",co:'qwen',p:[72000,216000],b:[4.0,12.0],bs:'l',o:[4.0,12.0],os:"Alibaba",x:1000000,m:'tiv',out:'t',c:["think"]},
+ {k:"qwen4-max",id:"qwen/qwen4-max",n:"Qwen4 Max",co:'qwen',p:[25650,76950],b:[1.425,4.275],bs:'l',o:[1.425,4.275],os:"Alibaba",x:1000000,m:'tiv',out:'t',c:["think", "code"]},
+ {k:"qwen3.7-plus",id:"qwen/qwen3.7-plus",n:"Qwen3.7 Plus",co:'qwen',p:[5760,23040],b:[0.32,1.28],bs:'l',o:[0.32,1.28],os:"Alibaba",x:1000000,m:'ti',out:'t',c:["chat"]},
+ {k:"qwen3.8-flash",id:"qwen/qwen3.8-flash",n:"Qwen3.8 Flash",co:'qwen',p:[650,2030],b:[0.0358808,0.112426],bs:'n',o:[0.15,0.47],os:"Alibaba",x:1000000,m:'tiv',out:'t',c:["fast", "chat"]},
+ {k:"qwen3.8-omni-flash",id:"qwen/qwen3.8-omni-flash",n:"Qwen3.8 Omni Flash",co:'qwen',p:[2700,8460],b:[0.15,0.47],bs:'l',o:[0.15,0.47],os:"Alibaba",x:1000000,m:'tiav',out:'t',c:["media", "fast"]},
+ {k:"qwen4-35b-a3b",id:"qwen/qwen4-35b-a3b",n:"Qwen4 35B A3B",co:'qwen',p:[890,2970],b:[0.0490847,0.164499],bs:'n',o:[0.06,0.36],os:"Alibaba",x:1048576,m:'tiv',out:'t',c:["open", "fast"]},
+ {k:"kimi-k3.1-pro",id:"moonshotai/kimi-k3.1-pro",n:"Kimi K3.1 Pro",co:'moonshot',p:[9930,55260],b:[0.551169,3.06945],bs:'n',o:[2.0,10.0],os:"Moonshot AI",x:1048576,m:'tiv',out:'t',c:["think", "open"]},
+ {k:"kimi-k3.2-flash",id:"moonshotai/kimi-k3.2-flash",n:"Kimi K3.2 Flash",co:'moonshot',p:[5400,21600],b:[0.3,1.2],bs:'l',o:[0.3,1.2],os:"Moonshot AI",x:1048576,m:'tiv',out:'t',c:["fast"]},
+ {k:"kimi-k2.7-code",id:"moonshotai/kimi-k2.7-code",n:"Kimi K2.7 Code",co:'moonshot',p:[11340,63000],b:[0.63,3.5],bs:'l',o:[0.95,4.0],os:"Moonshot AI",x:262144,m:'ti',out:'t',c:["code"]},
+ {k:"glm-5.4",id:"z-ai/glm-5.4",n:"GLM 5.4",co:'zai',p:[3220,11780],b:[0.178476,0.654411],bs:'n',o:[1.4,4.4],os:"Z.AI",x:1048576,m:'tiv',out:'t',c:["think", "code"]},
+ {k:"glm-5.3-prime",id:"z-ai/glm-5.3-prime",n:"GLM 5.3 Prime",co:'zai',p:[30240,95040],b:[1.68,5.28],bs:'l',x:1000000,m:'t',out:'t',c:["think"]},
+ {k:"glm-5v-turbo",id:"z-ai/glm-5v-turbo",n:"GLM 5V Turbo",co:'zai',p:[21600,72000],b:[1.2,4.0],bs:'l',o:[1.2,4.0],os:"Z.AI",x:202752,m:'itv',out:'t',c:["media", "code"]},
+ {k:"glm-5.3-flash",id:"z-ai/glm-5.3-flash",n:"GLM 5.3 Flash",co:'zai',p:[550,1780],b:[0.030118,0.0983857],bs:'n',o:[0.15,0.5],os:"Z.AI",x:1048576,m:'tiv',out:'t',c:["fast"]},
+ {k:"minimax-m4",id:"minimax/minimax-m4",n:"MiniMax M4",co:'minimax',p:[14400,55800],b:[0.8,3.1],bs:'l',o:[0.8,3.1],os:"Minimax",x:1048576,m:'tiv',out:'t',c:["think", "open"]},
+ {k:"minimax-m3",id:"minimax/minimax-m3",n:"MiniMax M3",co:'minimax',p:[1120,2330],b:[0.0620747,0.129371],bs:'n',o:[0.3,1.2],os:"Minimax",x:1048576,m:'tiv',out:'t',c:["chat"]},
+ {k:"minimax-m3.1-flash",id:"minimax/minimax-m3.1-flash",n:"MiniMax M3.1 Flash",co:'minimax',p:[1350,5400],b:[0.075,0.3],bs:'l',o:[0.075,0.3],os:"Minimax",x:1048576,m:'tiv',out:'t',c:["fast"]},
+ {k:"ergo-1.0",id:"amazon/ergo-1.0",n:"Amazon Ergo",co:'amazon',p:[18000,54000],b:[1.0,3.0],bs:'l',o:[1.0,3.0],os:"Amazon Bedrock",x:1048576,m:'t',out:'t',c:["think", "code", "open"]},
+ {k:"nova-2-lite-v1",id:"amazon/nova-2-lite-v1",n:"Nova 2 Lite",co:'amazon',p:[5940,49500],b:[0.33,2.75],bs:'l',o:[0.33,2.75],os:"Amazon Bedrock",x:1000000,m:'tivf',out:'t',c:["fast", "chat"],l:'nova-color'},
+ {k:"command-a-plus",id:"cohere/command-a-plus",n:"Command A+",co:'cohere',p:[5400,27000],b:[0.3,1.5],bs:'l',o:[0.3,1.5],os:"Cohere",x:192000,m:'ti',out:'t',c:["chat"]},
+ {k:"command-a",id:"cohere/command-a",n:"Command A",co:'cohere',p:[45000,180000],b:[2.5,10.0],bs:'l',o:[2.5,10.0],os:"Cohere",x:256000,m:'t',out:'t',c:["open", "chat"]},
+ {k:"nemotron-3-ultra-550b-a55b",id:"nvidia/nemotron-3-ultra-550b-a55b",n:"Nemotron 3 Ultra",co:'nvidia',p:[5400,21600],b:[0.3,1.2],bs:'l',x:262144,m:'t',out:'t',c:["think", "open"]},
+ {k:"nemotron-3.5-super-vl",id:"nvidia/nemotron-3.5-super-vl",n:"Nemotron 3.5 Super VL",co:'nvidia',p:[2700,8460],b:[0.15,0.47],bs:'l',x:1048576,m:'tiv',out:'t',c:["open", "fast", "media"]},
+ {k:"sonar-pro-search",id:"perplexity/sonar-pro-search",n:"Sonar Pro Search",co:'perplexity',p:[54000,270000],b:[3.0,15.0],bs:'l',o:[3.0,15.0],os:"Perplexity",x:200000,m:'ti',out:'t',c:["think"]},
+ {k:"sonar",id:"perplexity/sonar",n:"Sonar",co:'perplexity',p:[18000,18000],b:[1.0,1.0],bs:'l',o:[1.0,1.0],os:"Perplexity",x:127072,m:'ti',out:'t',c:["chat", "fast"]}
 ];
 /* MODELS:END */
-const kits = [['k1',['gpt-6-luna','claude-haiku-5.5','gemini-3.5-flash-lite']],['k2',['claude-opus-5.6','gpt-5.3-codex','kimi-k2.7-code']],['k3',['deepseek-v4.1-flash','mistral-5-nano','gpt-oss-20b']],['k4',['gemini-4-argon','grok-4.20','sonar-pro-search']]];
-const bills = [['claude-sonnet-5.6',10],['gpt-6-luna',50],['deepseek-v4.1-flash',100],['gemini-4-hydrogen',20]];
+const kits = [['k1',['gpt-6-luna','claude-haiku-5.5','qwen3.8-flash']],['k2',['claude-opus-5.6','gpt-6.3-astra','grok-4.7']],['k3',['mistral-5-nano','gpt-6-luna','glm-5.3-flash']],['k4',['gemini-helium','grok-4.20','sonar-pro-search']]];
+const bills = [['claude-sonnet-5.6',10],['gpt-6-luna',50],['glm-5.3-flash',100],['gemini-helium',20]];
 const CATS = ['chat','code','think','media','fast','open'];
 
 const $ = id => document.getElementById(id), by = k => models.find(o=>o.k===k);
@@ -261,11 +332,17 @@ const logo = (l,n) => `<span class="lg" aria-hidden="true">${l?`<img src="logo/$
 const desc = o => D[lang][DK.indexOf(o.k)] || '';
 const price = o => `${num(o.p[0])} / ${num(o.p[1])} ${S.som}`;
 const blend = o => (3*o.p[0]+o.p[1])/4;
+/* chegirma = 1 − (Rasadgoh narxi soʻmda / UZS) / rasmiy narx USD; kirish va chiqish 3:1 nisbatda. Ikkalasi ham arzon boʻlmasa yoki 1% dan kam boʻlsa — koʻrsatilmaydi */
+const off = o => { if(!o.o) return null; const di=1-o.p[0]/UZS/o.o[0], dd=1-o.p[1]/UZS/o.o[1]; if(di<=0||dd<=0) return null;
+  const d=Math.floor(100*(1-(3*o.p[0]+o.p[1])/UZS/(3*o.o[0]+o.o[1]))+1e-9); return d>=1?{d,i:Math.floor(100*di+1e-9),o:Math.floor(100*dd+1e-9)}:null };
+const badge = o => { const x=off(o); return x?`<span class="off" title="${tr('offt',{d:x.d})}">−${x.d}%</span>`:'' };
+const usd = n => '$'+(+n.toPrecision(4)).toString().replace('.',',');
+const offList = () => models.map(o=>off(o)).filter(Boolean);
 const snippet = id => `from openai import OpenAI
 
 client = OpenAI(
     base_url="${API_URL}",
-    api_key="RASADGOH_API_KEY",
+    api_key="rsd-SIZNING_KALITINGIZ",
 )
 javob = client.chat.completions.create(
     model="${id}",
@@ -282,6 +359,9 @@ function setLang(l){
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = S[e.dataset.i]);
   const [a,b]=S.h1.split('|'); $('h1').innerHTML=`<span>${a}</span> <span>${b}</span>`;
   $('n1').textContent=tr('count',{n:models.length}); $('n2').textContent=tr('upd',{d:day(UPDATED)});
+  const ol=offList(), top=Math.max(...ol.map(x=>x.d)); $('n3').textContent=tr('upto',{n:ol.length,d:top});
+  $('cmpl').textContent=tr('cmpl',{n:ol.length,d:top}); $('formula').textContent=tr('formula',{k:String(MARKUP).replace('.',','),r:num(UZS)});
+  $('cq').placeholder=S.cmps; $('cq').setAttribute('aria-label',S.cmps);
   $('lang').value=lang; $('lang').setAttribute('aria-label',S.lang); $('x').setAttribute('aria-label',S.close);
   $('q').placeholder=S.search; $('q').setAttribute('aria-label',S.search);
   $('faq').innerHTML=[1,2,3,4,5].map(i=>`<details ${i<2?'open':''}><summary>${S['q'+i]}</summary><p>${S['a'+i]}</p></details>`).join('');
@@ -290,7 +370,7 @@ function setLang(l){
   $('rows').querySelectorAll('[type=number]').forEach((e,i)=>e.setAttribute('aria-label',by(bills[i][0]).n+', '+S.unit));
   $('signup').innerHTML = APP_URL ? `<a class="go" href="${esc(APP_URL)}" target="_blank" rel="noopener" style="width:100%">${S.signup}</a>` : `<button class="go" type="button" disabled style="width:100%">${S.soon}</button>`;
   $('code0').value = snippet('anthropic/claude-sonnet-5.6');
-  bars(); cards(); gate(); sum(); paint();
+  bars(); cards(); gate(); sum(); paint(); table(); window.RG?.onLang?.();
 }
 $('lang').innerHTML = Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('lang').onchange = e => { setLang(e.target.value); store.set('rg-lang',lang); };
@@ -304,7 +384,7 @@ function bars(){
 }
 const chip = o => o.c.includes('open')?`<span class="chip y">${S.c_open}</span>`:o.out.includes('i')?`<span class="chip">${S.mk_img}</span>`:o.out.includes('a')?`<span class="chip">${S.mk_aud}</span>`:'';
 const row = (o,flat) => `<article class="row"><div class="top">${logo(lgo(o),o.n)}<div><h3><button type="button" data-open="${o.k}">${o.n}</button></h3><p>${flat?CO[o.co].n+' · ':''}${tr('ctx',{n:ctx(o.x)})}</p></div></div>
-   <div class="val"><div class="v">${price(o)}</div><p>${desc(o)}</p></div>
+   <div class="val"><div class="v">${price(o)}${badge(o)}</div><p>${desc(o)}</p></div>
    <div class="c">${chip(o)}<span class="det" aria-hidden="true">${S.det}</span></div>
    <button class="keep" type="button" data-keep="${o.k}" aria-pressed="${kept.has(o.k)}" aria-label="${S.save}: ${o.n}"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`;
 function cards(){
@@ -321,7 +401,9 @@ $('reset').onclick = () => { Object.assign(f,{co:'',cat:'',cheap:false,q:''}); $
 $('more').onclick = () => { const seen=new Set([...$('grid').querySelectorAll('[data-open]')].map(b=>b.dataset.open)); all=true; cards(); [...$('grid').querySelectorAll('[data-open]')].find(b=>!seen.has(b.dataset.open))?.focus() };
 document.addEventListener('change', e => { if(e.target.id==='cheap'){ f.cheap=e.target.checked; redo(); $('cheap').focus() } });
 document.addEventListener('click', async e => {
-  const t=e.target.closest('[data-open],[data-keep],[data-co],[data-cat],[data-copy],[data-step],[data-start],[data-all]'); if(!t) return; const d=t.dataset;
+  const t=e.target.closest('[data-open],[data-keep],[data-co],[data-cat],[data-copy],[data-step],[data-start],[data-all],[data-close],[data-sort]'); if(!t) return; const d=t.dataset;
+  if(d.close!=null) return $('dlg').open&&$('dlg').close();
+  if(d.sort){ ts = ts.k===d.sort ? {k:d.sort,dir:-ts.dir} : {k:d.sort,dir:d.sort==='n'||d.sort==='c'?1:-1}; return table() }
   if(d.open) return show(d.open);
   if(d.all!=null) return toAll();
   if(d.start!=null){ cur=null; $('dlg').scrollTop=0; return gate(1) }
@@ -338,18 +420,36 @@ function gate(focus){
   const o=cur, big=!!o; $('dlg').classList.toggle('big',big);
   $('stage').innerHTML = big ? `<img src="img/ring.webp" width="696" height="900" alt="">${logo(lgo(o),o.n)}` : '';
   $('info').innerHTML = !o ? `<div class="info"><div class="v" id="dt" style="margin:0;padding-right:44px">${S.start3}</div></div>` :
-   `<div class="info"><div class="top">${logo(lgo(o),o.n)}<div><h3 id="dt">${o.n}</h3><p>${CO[o.co].n} · ${tr('ctx',{n:ctx(o.x)})}</p></div></div><div class="v">${price(o)}</div><p class="io">${S.io}</p><p>${desc(o)}</p>
-    <div class="tags"><span class="chip">${S.inm}: ${MOD(o)}</span>${chip(o).replace('chip y','chip y')}</div><small>${S.mid}: <code>${o.id}</code></small><small>${tr('gs',{d:day(UPDATED)})}</small></div>`;
+   `<div class="info"><div class="top">${logo(lgo(o),o.n)}<div><h3 id="dt">${o.n}</h3><p>${CO[o.co].n} · ${tr('ctx',{n:ctx(o.x)})}</p></div></div><div class="v">${price(o)}${badge(o)}</div><p class="io">${S.io}${o.o?` · ${tr('offi',{s:o.os})}: ${num(o.o[0]*UZS)} / ${num(o.o[1]*UZS)} ${S.som} (${usd(o.o[0])} / ${usd(o.o[1])})`:` · ${S.offu}`}${off(o)?` · ${tr('din',{a:off(o).i,b:off(o).o})}`:''}</p><p>${desc(o)}</p>
+    <div class="tags"><span class="chip">${S.inm}: ${MOD(o)}</span>${chip(o).replace('chip y','chip y')}</div><small>${S.mid}: <code>${o.id}</code></small><small>${tr(o.bs==='n'?'bs_n':'bs_l',{k:String(MARKUP).replace('.',',')})}. ${tr('gs',{d:day(UPDATED)})}</small></div>`;
   [1,2,3].forEach(i=>$('s'+i).hidden=big||i!==now); $('s4').hidden=!big;
   document.querySelectorAll('.step').forEach((e,i)=>e.textContent=tr('step',{n:i+1}));
   $('s4').innerHTML = o ? `<div class="stack" style="margin:0"><button class="go" type="button" data-start>${S.cta}</button><button class="orig" type="button" data-all>${S.dir}</button></div>
     <details><summary>${S.code}</summary><p>${tr('codeh',{m:`<code>${o.id}</code>`})}</p><textarea id="draft" class="code" lang="en" aria-label="${S.code}" spellcheck="false" readonly>${esc(snippet(o.id))}</textarea><button class="go alt" type="button" data-copy="draft">${S.copy}</button></details>` : '';
   if(focus) ($(big?'s4':'s'+now).querySelector('h2,.go')).focus({preventScroll:true});
 }
-function toAll(){ $('dlg').close(); $('all').scrollIntoView() }
+function toAll(){ $('dlg').close(); if(document.body.classList.contains('in-app')) location.hash='all'; else $('all').scrollIntoView() }
 $('cta').onclick = () => show();
 $('x').onclick = () => $('dlg').close();
 $('dlg').onclick = e => { if(e.target===$('dlg')) $('dlg').close() };
+
+/* ---- narxlarni solishtirish jadvali ---- */
+let ts={k:'d',dir:-1}, call=false;
+const TCOL=[['n','th_m'],['c','th_c'],['ri','th_ri',1],['ro','th_ro',1],['oi','th_oi',1],['oo','th_oo',1],['d','th_d',1]];
+const tval = (o,k) => ({n:o.n.toLowerCase(),c:CO[o.co].n.toLowerCase(),ri:o.p[0],ro:o.p[1],oi:o.o?o.o[0]:null,oo:o.o?o.o[1]:null,d:off(o)?.d??null})[k];
+function table(){
+  const q=norm($('cq').value.trim()), only=$('conly').checked;
+  const list=models.filter(o=>(!only||off(o))&&(!q||norm(o.n+' '+o.id+' '+CO[o.co].n).includes(q)));
+  list.sort((a,b)=>{ const x=tval(a,ts.k), y=tval(b,ts.k); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return (x<y?-1:x>y?1:0)*ts.dir });
+  const open=call||q||only, show=open?list:list.slice(0,12);
+  $('cmp').tHead.rows[0].innerHTML=TCOL.map(([k,l,n])=>`<th scope="col"${n?' class="n"':k==='c'?' class="co"':''}${ts.k===k?` aria-sort="${ts.dir>0?'ascending':'descending'}"`:''}><button type="button" data-sort="${k}">${S[l]}</button></th>`).join('');
+  $('cmp').tBodies[0].innerHTML=show.map(o=>{ const x=off(o); return `<tr><td><div class="mdl">${logo(lgo(o),o.n)}<button type="button" data-open="${o.k}">${o.n}${o.bs==='l'?' *':''}</button></div></td><td class="co">${CO[o.co].n}</td>
+    <td class="n rg">${num(o.p[0])}</td><td class="n rg">${num(o.p[1])}</td>
+    ${o.o?`<td class="n">${num(o.o[0]*UZS)}<small>${usd(o.o[0])}</small></td><td class="n">${num(o.o[1]*UZS)}<small>${usd(o.o[1])}</small></td>`:`<td class="n"><small>—</small></td><td class="n"><small>—</small></td>`}
+    <td class="n">${x?`<span class="off" style="margin:0">−${x.d}%</span><small>${x.i}% / ${x.o}%</small>`:`<small>${o.o?S.nocheap:S.offu}</small>`}</td></tr>` }).join('');
+  $('cnone').hidden=!!list.length; $('cmore').hidden=show.length>=list.length; $('cmore').textContent=tr('more',{n:list.length});
+}
+$('cq').oninput=table; $('conly').onchange=table; $('cmore').onclick=()=>{ call=true; table() };
 
 /* ---- oylik xarajat ---- */
 $('rows').innerHTML = bills.map(([k,p])=>`<div class="r"><label><input type="checkbox" checked><span>${by(k).n}</span></label><div><input type="number" min="0" max="100000" inputmode="decimal" value="${p}"><span class="u"></span></div></div>`).join('');
@@ -410,7 +510,11 @@ setLang(saved || ((navigator.languages||[]).some(x=>/^uz-cyrl/i.test(x)) ? 'cyr'
 /* toʻgʻridan-toʻgʻri havola: /claude-opus-5.6 yoki ?model=claude-opus-5.6 shu modelni ochadi */
 const want=(location.pathname.replace(/^\/|\/$|index\.html/g,'')||new URLSearchParams(location.search).get('model')||'').toLowerCase().replace(/^.*\//,''), direct=want&&by(want);
 if(direct) show(direct.k);
+/* kabinet (app.js) uchun umumiy yordamchilar */
+window.RG = { models, CO, by, num, tr, day, logo, lgo, price, badge, off, usd, esc, norm, store, snippet, setLang, paint, get S(){ return S }, get lang(){ return lang },
+  cfg:{ API_URL, TELEGRAM_USERNAME, MARKUP, UZS, APP_URL, UPDATED }, $ };
 }
 </script>
+<script src="app.js"></script>
 </body>
 </html>
