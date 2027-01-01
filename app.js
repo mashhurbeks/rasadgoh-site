@@ -127,7 +127,7 @@ hujjatlar() {
   const ex = { model: 'claude-sonnet-5.6', o: by('claude-sonnet-5.6') };
   const errs = [400, 401, 402, 404, 429, 500];
   return vh(S().dc_h, S().dc_p) +
-  `<div class="card"><h3 class="t">${S().dc_base}</h3><pre class="code">${esc(C.API_URL)}</pre><p>${S().dc_base_n}</p></div>
+  `<!-- Asosiy manzil card removed; base URL in top bar -->
   <div class="card mt"><h3 class="t">${S().dc_auth}</h3><p>${tr('dc_auth_p', { h: '<code>Authorization</code>' })}</p><pre class="code">Authorization: Bearer rsd-SIZNING_KALITINGIZ</pre></div>
   <div class="card mt"><h3 class="t">${tr('dc_chat', { e: '<code>POST /chat/completions</code>' })}</h3><div class="codeh"><div class="bar" role="group">${[['curl', 'curl'], ['py', 'Python'], ['js', 'JavaScript']].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${tab === k}">${n}</button>`).join('')}</div><button class="go alt" type="button" data-act="copyc" style="min-height:40px">${S().copy}</button></div><pre class="code" id="dcode">${esc(docCode(tab, ex.model))}</pre></div>
   <div class="card mt"><h3 class="t">${tr('dc_models', { e: '<code>GET /models</code>' })}</h3><p>${S().dc_models_p}</p><pre class="code">${esc(`curl ${C.API_URL}/models \\\n  -H "Authorization: Bearer rsd-SIZNING_KALITINGIZ"`)}</pre>
