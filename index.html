@@ -166,7 +166,7 @@ dialog.ask{width:min(440px,100% - 28px)}.ask form{padding:26px}.ask h2{font-size
 <section class="w hero">
   <div><h1 id="h1"></h1><p class="lead" id="lead"></p>
     <div class="cta"><button class="go" id="cta" type="button" data-i="cta"></button><a class="go alt" href="#all" data-i="browse"></a></div>
-    <p class="meta"><b id="n1"></b> · <span id="n2"></span><br><b id="n3"></b></p></div>
+    <p class="meta"><b id="n1"></b><br><b id="n3"></b></p></div>
   <div class="show" id="gate"><img src="img/gate.webp" width="660" height="850" alt="" fetchpriority="high" draggable="false"></div>
   <canvas id="flow" aria-hidden="true"></canvas>
 </section>
@@ -376,7 +376,7 @@ function setLang(l){
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = S[e.dataset.i]);
   const [a,b]=tr('h1',{n:models.length}).split('|'); $('h1').innerHTML=`<span>${a}</span> <span>${b}</span>`;
   $('lead').textContent=tr('lead',{c:NCO-4}); $('s1p').textContent=tr('s1p',{n:models.length});
-  $('n1').textContent=tr('count',{n:models.length}); $('n2').textContent=tr('upd',{d:day(UPDATED)});
+  $('n1').textContent=tr('count',{n:models.length});void 0
   const ol=offList(), top=Math.max(...ol.map(x=>x.d)), known=models.filter(o=>diff(o)).length; $('n3').textContent=tr('upto',{n:ol.length,d:top});
   $('cmpl').textContent=tr('cmpl',{k:known,n:ol.length,d:top,p:known-ol.length}); $('cnote').textContent=S.cnote;
   $('cq').placeholder=S.cmps; $('cq').setAttribute('aria-label',S.cmps);
@@ -446,7 +446,7 @@ function gate(focus){
   $('stage').innerHTML = big ? `<img src="img/ring.webp" width="696" height="900" alt="">${logo(lgo(o),o.n)}` : '';
   $('info').innerHTML = !o ? `<div class="info"><div class="v" id="dt" style="margin:0;padding-right:44px">${S.start3}</div></div>` :
    `<div class="info"><div class="top">${logo(lgo(o),o.n)}<div><h3 id="dt">${o.n}</h3><p>${CO[o.co].n} · ${sub(o)}</p></div></div><div class="v">${price(o)}${badge(o)}</div>${dinfo(o)}<p>${desc(o)}</p>
-    <div class="tags">${isT(o)?`<span class="chip">${S.inm}: ${MOD(o)}</span>`:chip(o)}</div><small>${S.mid}: <code>${o.id}</code></small><small>${tr('gs',{d:day(UPDATED)})}</small></div>`;
+    <div class="tags">${isT(o)?`<span class="chip">${S.inm}: ${MOD(o)}</span>`:chip(o)}</div><small>${S.mid}: <code>${o.id}</code></small><span></span></div>`;
   [1,2,3].forEach(i=>$('s'+i).hidden=big||i!==now); $('s4').hidden=!big;
   document.querySelectorAll('.step').forEach((e,i)=>e.textContent=tr('step',{n:i+1}));
   $('s4').innerHTML = o ? `<div class="stack" style="margin:0"><button class="go" type="button" data-start>${S.cta}</button><button class="orig" type="button" data-all>${S.dir}</button></div>
@@ -469,7 +469,7 @@ const dcell = o => { const x=diff(o); if(!x) return `<small>${S.offu}</small>`; 
   return x.st==='cheaper'&&x.d>=1 ? `<span class="off" style="margin:0">−${x.d}%</span>${sub2}` : `<span class="${x.st==='pricier'?'prem':x.tot>0?'rg':'prem'}">${pct(x.tot)}</span>${sub2||`<small>${dtxt(o)}</small>`}` };
 function table(){
   const q=norm($('cq').value.trim()), only=$('conly').checked;
-  const list=models.filter(o=>(!only||off(o))&&(!q||norm(o.n+' '+o.id+' '+CO[o.co].n+' '+S['t_'+o.t]).includes(q)));
+  const list=models.filter(o=>off(o)&&(!q||norm(o.n+' '+o.id+' '+CO[o.co].n+' '+S['t_'+o.t]).includes(q)));
   list.sort((a,b)=>{ const x=tval(a,ts.k), y=tval(b,ts.k); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return (x<y?-1:x>y?1:0)*ts.dir });
   const open=call||q||only, show=open?list:list.slice(0,12);
   $('cmp').tHead.rows[0].innerHTML=TCOL.map(([k,l,n])=>`<th scope="col"${n?' class="n"':k==='c'?' class="co"':''}${ts.k===k?` aria-sort="${ts.dir>0?'ascending':'descending'}"`:''}><button type="button" data-sort="${k}">${S[l]}</button></th>`).join('');
