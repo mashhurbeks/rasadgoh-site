@@ -16,7 +16,10 @@ It has two parts:
 | `i18n.js` | Interface text: `KEYS`, `T.uz` (Latin), `T.cyr` (Cyrillic), month names. |
 | `models-i18n.js` | One description per model, in `DK` order, for both scripts. Descriptions are built only from the fields in the pricing data (type, context, inputs, sizes, durations, voices). |
 | `gate.js` | The live 3D ring in the hero (three.js bundle). Falls back to `img/gate.webp` without WebGL. |
-| `img/`, `logo/` | Images and company logos. |
+| `logo/rasadgoh-logo.jpg` | The approved Rasadgoh logo (original file). |
+| `logo/rasadgoh-mark.png`, `logo/rasadgoh-wordmark.png`, `logo/rasadgoh-lockup.png` | Transparent crops of the logo: orbit mark, RASADGOH wordmark, and both together. The header and footer use the mark and wordmark; in the light theme the wordmark is inverted to dark. |
+| `img/favicon-32.png`, `img/favicon-192.png`, `img/icon-180.png` | Favicons and apple-touch icon cut from the orbit mark. |
+| `img/`, `logo/` (other files) | Site images and company logos. |
 | `vercel.json` | Rewrites `/model-id` to the page so direct model links work. |
 
 ## Settings to change
@@ -28,7 +31,7 @@ At the top of the inline script in `index.html`:
 | `APP_URL` | empty | Sign-up page. While empty, the sign-up button shows a disabled "coming soon" state. |
 | `API_URL` | `https://api.rasadgoh.uz/v1` (placeholder) | Base URL in code samples and docs. |
 | `TELEGRAM_USERNAME` | empty | Telegram account or bot for top-ups, without `@`. While empty, the "Telegram'da yozish" button is disabled; the prepared message can still be copied. |
-| `MARKUP`, `UZS` | `1.5`, `12000` | Shown in the formula note and used for the discount maths. The prices themselves are precomputed in `models`. |
+| `UZS` | `12000` | Converts official USD prices to so'm for the comparison. Rasadgoh's own prices are precomputed in `models`. |
 | `UPDATED` | `2026-12-31` | Date the prices refer to. |
 
 ## Catalogue
@@ -43,7 +46,10 @@ Data source: the supplier's public pricing API, snapshot of 2026-12-31T23:41:19Z
 
 Every model in that list is included, and nothing else: 71 models, 41 text, 11 image, 13 video, 3 speech (TTS), 3 music and sound effects. By company: OpenAI 8, Anthropic 5, Google 7, xAI 4, DeepSeek 7, Zhipu AI 7, Qwen 3, Moonshot AI 2, MiniMax 5, Mistral 2, Meta 3, ByteDance 4, Kling 2, ElevenLabs 2, Suno 1, Liquid AI 2, ACE-Step 1, Krea 1, Pruna 1, Sand.ai 1, Nace AI 1, Subquadratic 1, TypeSafe 1. Model ids and names are the supplier's ids and display names. The company is the supplier's category for the model, except for `ace-step-15`, whose category is a host; it is shown as ACE-Step (co-led by ACE Studio and StepFun).
 
-## Prices
+## Prices (internal)
+
+The site shows only Rasadgoh's prices and the comparison with official prices. How the prices are derived is documented here and nowhere on the site.
+
 
 Prices are in credits, where 1 credit = 1 IDR. They are converted to USD with the `usd_to_idr` value published in the same files (18 498.62). Then:
 
@@ -160,4 +166,4 @@ Current result: 28 models cheaper than official, 7 more expensive, 3 mixed, 33 w
 
 - Company logos: [Lobe Icons](https://github.com/lobehub/lobe-icons), MIT licence. Logos and model names belong to their owners.
 - 3D runtime: [three.js](https://threejs.org), MIT licence (notice kept in `gate.js`).
-- Fonts: [Geist](https://fonts.google.com/specimen/Geist) and [Unbounded](https://fonts.google.com/specimen/Unbounded) via Google Fonts, SIL Open Font Licence.
+- Font: [Geist](https://fonts.google.com/specimen/Geist) via Google Fonts, SIL Open Font Licence.

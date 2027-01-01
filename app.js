@@ -121,8 +121,7 @@ tariflar() {
   <p class="hint">${S().pk_rule}</p>
   <div class="card mt"><h3 class="t">${S().pk_table}</h3><div class="scrollx"><table class="tbl"><thead><tr><th>${S().th_m}</th><th>${S().th_t}</th><th class="n">${S().th_r}</th><th class="n">${S().th_d}</th></tr></thead><tbody>
     ${tops.map(o => `<tr><td><div class="mdl">${logo(lgo(o), o.n)}<button type="button" data-open="${o.k}">${o.n}</button></div></td><td class="ty">${S()['t_' + o.t]}</td><td class="n rg">${ucell(o)}</td><td class="n"><span class="off" style="margin:0">−${R.off(o).d}%</span></td></tr>`).join('')}</tbody></table></div>
-    <div class="row2 mt"><a class="go alt" href="#narxlar">${tr('pk_all', { n: models.length })}</a><a class="go alt" href="#hisob">${S().calc_link}</a></div></div>
-  <div class="card mt"><h3 class="t">${S().pk_fh}</h3><p>${formula()}</p></div>`;
+    <div class="row2 mt"><a class="go alt" href="#narxlar">${tr('pk_all', { n: models.length })}</a><a class="go alt" href="#hisob">${S().calc_link}</a></div></div>`;
 },
 hujjatlar() {
   const ex = { model: 'claude-sonnet-5.6', o: by('claude-sonnet-5.6') };
@@ -133,8 +132,7 @@ hujjatlar() {
   <div class="card mt"><h3 class="t">${tr('dc_chat', { e: '<code>POST /chat/completions</code>' })}</h3><div class="codeh"><div class="bar" role="group">${[['curl', 'curl'], ['py', 'Python'], ['js', 'JavaScript']].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${tab === k}">${n}</button>`).join('')}</div><button class="go alt" type="button" data-act="copyc" style="min-height:40px">${S().copy}</button></div><pre class="code" id="dcode">${esc(docCode(tab, ex.model))}</pre></div>
   <div class="card mt"><h3 class="t">${tr('dc_models', { e: '<code>GET /models</code>' })}</h3><p>${S().dc_models_p}</p><pre class="code">${esc(`curl ${C.API_URL}/models \\\n  -H "Authorization: Bearer rsd-SIZNING_KALITINGIZ"`)}</pre>
     <pre class="code">${esc(JSON.stringify({ object: 'list', data: [{ id: ex.model, type: 'text', owned_by: 'anthropic', context_length: ex.o.x, pricing: { currency: 'UZS', input_per_1m: ex.o.p[0], output_per_1m: ex.o.p[1] } }] }, null, 2))}</pre></div>
-  <div class="card mt"><h3 class="t">${S().dc_err}</h3><div class="scrollx"><table class="tbl"><thead><tr><th>${S().dc_code}</th><th>${S().dc_desc}</th></tr></thead><tbody>${errs.map(c => `<tr><td class="mono">${c}</td><td>${S()['e' + c]}</td></tr>`).join('')}</tbody></table></div></div>
-  <div class="card mt"><h3 class="t">${S().pk_fh}</h3><p>${formula()}</p></div>`;
+  <div class="card mt"><h3 class="t">${S().dc_err}</h3><div class="scrollx"><table class="tbl"><thead><tr><th>${S().dc_code}</th><th>${S().dc_desc}</th></tr></thead><tbody>${errs.map(c => `<tr><td class="mono">${c}</td><td>${S()['e' + c]}</td></tr>`).join('')}</tbody></table></div></div>`;
 },
 toldirish() {
   return vh(S().tp_h, S().tp_p) + `<div class="grid2">
@@ -159,7 +157,6 @@ sozlamalar() {
     <p class="mt">${S().s_del_p}</p><button class="go bad mt" type="button" data-act="del">${S().s_del}</button></div>`;
 },
 };
-const formula = () => esc(tr('formula', { k: String(C.MARKUP).replace('.', ','), r: num(C.UZS) }));
 const pmLine = o => `${num(o.p[0])} / ${num(o.p[1])} ${S().som} · ${S().io}${R.badge(o)}`;
 function reqTable(list) {
   return `<div class="scrollx"><table class="tbl" id="rtbl"><thead><tr><th>${S().r_time}</th><th>${S().r_model}</th><th class="n">${S().r_tok}</th><th class="n">${S().r_cost}</th><th>${S().r_st}</th></tr></thead><tbody>${list.map(x => {
