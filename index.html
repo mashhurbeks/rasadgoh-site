@@ -238,7 +238,7 @@ const UPDATED = '2026-12-31';
    Matn: p = [kirish, chiqish], soʻm / 1M token. Media: q = narx variantlari (l nomi, p soʻm, u birlik: img rasm, sec soniya, kchar 1 000 belgi, job generatsiya).
    o: rasmiy narx (USD, xuddi shu birlikda), os: manba (model egasi); o boʻlmasa rasmiy narx tasdiqlanmagan.
    ob: model egasidagi nom yoki asosiy model (ov:1 = variant). x: kontekst (token). m: qabul qiladi (t matn, i rasm, f PDF, a audio, v video) */
-const CO = {openai:{n:"OpenAI",l:'openai'},anthropic:{n:"Anthropic",l:'claude-color'},google:{n:"Google",l:'google-color'},xai:{n:"xAI",l:'xai'},deepseek:{n:"DeepSeek",l:'deepseek-color'},zhipu:{n:"Zhipu AI",l:'zhipu-color'},qwen:{n:"Qwen",l:'qwen-color'},moonshot:{n:"Moonshot AI",l:'kimi-color'},minimax:{n:"MiniMax",l:'minimax-color'},mistral:{n:"Mistral",l:'mistral-color'},meta:{n:"Meta",l:'meta-color'},bytedance:{n:"ByteDance",l:'bytedance-color'},kling:{n:"Kling",l:'kling-color'},elevenlabs:{n:"ElevenLabs",l:'elevenlabs'},suno:{n:"Suno",l:'suno'},liquid:{n:"Liquid AI",l:'liquid'},acestep:{n:"ACE-Step",l:''},krea:{n:"Krea",l:'krea'},pruna:{n:"Pruna",l:''},sandai:{n:"Sand.ai",l:''},nace:{n:"Nace AI",l:''},subq:{n:"Subquadratic",l:''},typesafe:{n:"TypeSafe",l:''}};
+const CO = {openai:{n:"OpenAI",l:'openai'},anthropic:{n:"Anthropic",l:'claude-color'},google:{n:"Google",l:'google-color'},xai:{n:"xAI",l:'xai'},deepseek:{n:"DeepSeek",l:'deepseek-color'},zhipu:{n:"Zhipu AI",l:'zhipu-color'},qwen:{n:"Qwen",l:'qwen-color'},moonshot:{n:"Moonshot AI",l:'kimi-color'},minimax:{n:"MiniMax",l:'minimax-color'},mistral:{n:"Mistral",l:'mistral-color'},meta:{n:"Meta",l:'meta-color'},bytedance:{n:"ByteDance",l:'bytedance-color'},kling:{n:"Kling",l:'kling-color'},elevenlabs:{n:"ElevenLabs",l:'elevenlabs'},suno:{n:"Suno",l:'suno'},liquid:{n:"Liquid AI",l:'liquid'},acestep:{n:"ACE-Step",l:'acestep'},krea:{n:"Krea",l:'krea'},pruna:{n:"Pruna",l:'pruna'},sandai:{n:"Sand.ai",l:'sandai'},nace:{n:"Nace AI",l:'nace'},subq:{n:"Subquadratic",l:'subquadratic'},typesafe:{n:"TypeSafe",l:'typesafe'}};
 const models = [
  {k:"gpt-6.3-astra",id:"gpt-6.3-astra",n:"GPT 6.3 Astra",co:'openai',t:'text',p:[7300,26760],o:[8.0,40.0],x:1000000,m:'tif',os:"OpenAI"},
  {k:"gpt-6.2-sol",id:"gpt-6.2-sol",n:"GPT 6.2 SOL",co:'openai',t:'text',p:[2240,8280],o:[2.0,10.0],x:1000000,m:'tif',os:"OpenAI"},
@@ -315,7 +315,7 @@ const models = [
 /* MODELS:END */
 const kits = [['k1',['gpt-6-luna','claude-haiku-5.5','qwen3.8-flash']],['k2',['claude-opus-5.6','gpt-6.3-astra','grok-4.7']],['k3',['mistral-5-0-nano','gpt-6-luna','glm-5.3-flash']],['k4',['gemini-helium','kimi-k3.1-pro','subq-savant-1.5']]];
 const bills = [['claude-sonnet-5.6',10],['gpt-6-luna',50],['glm-5.3-flash',100],['gemini-helium',20]];
-const CATS = ['text','ctx','vision','media','cheap','deal'], CIMG = {text:'chat',ctx:'code',vision:'think',media:'media',cheap:'fast',deal:'open'}; /* oldingi plitka rasmlari */
+const CATS = ['chat','code','think','media','fast','open'], CIMG = {chat:'chat',code:'code',think:'think',media:'media',fast:'fast',open:'open'}; /* oldingi plitka rasmlari */
 const TORD = ['text','image','video','speech','sound'], CHEAP = 1000; /* tejamkor matn: 3:1 oʻrtacha narxi 1M token uchun 1 000 soʻmgacha */
 const CC = {};
 
@@ -345,14 +345,14 @@ const diff = o => { let per, tot;
   else { const x=o.q[0]; if(x.o==null) return null; per=[1-x.p/UZS/x.o]; tot=per[0] }
   const st = per.every(d=>d>.005)?'cheaper':per.every(d=>d<-.005)?'pricier':per.every(d=>Math.abs(d)<=.005)?'equal':'mixed';
   return {st, tot, per, d:Math.floor(100*tot+1e-9), up:Math.ceil(-100*tot-1e-9)} };
-const pct = d => d>0 ? `−${Math.floor(100*d+1e-9)}%` : d<0 ? `+${Math.ceil(-100*d-1e-9)}%` : '0%';
+const pct = d => d>0 ? `−${Math.floor(100*d+1e-9)}%` : '';
 const off = o => { const x=diff(o); return x&&x.st==='cheaper'&&x.d>=1 ? x : null };
 const badge = o => { const x=off(o); return x?`<span class="off" title="${tr('offt',{d:x.d})}">−${x.d}%</span>`:'' };
-const dtxt = o => { const x=diff(o); if(!x) return S.offu; if(x.st==='cheaper') return tr('offt',{d:x.d}); if(x.st==='pricier') return tr('st_pricier',{d:x.up}); if(x.st==='equal') return S.st_equal;
+const dtxt = o => { const x=diff(o); if(!x) return S.offu; if(x.st==='cheaper') return tr('offt',{d:x.d}); if(x.st==='pricier') return ''; if(x.st==='equal') return S.st_equal;
   return isT(o)&&x.per.length>1 ? tr('st_mixed',{a:pct(x.per[0]),b:pct(x.per[1])}) : pct(x.tot) };
 const usd = n => '$'+(+n.toPrecision(4)).toString().replace('.',',');
 const offList = () => models.map(o=>off(o)).filter(Boolean);
-const cats = o => [...(isT(o) ? ['text',...((o.x||0)>=1e6?['ctx']:[]),...(o.m.includes('i')?['vision']:[]),...(blend(o)<=CHEAP?['cheap']:[])] : ['media']), ...(off(o)?['deal']:[])];
+const cats = o => [...(isT(o) ? ['chat',...((o.x||0)>=500000?['code']:[]),...(blend(o)>=3000?['think']:[])] : ['media']), ...(/flash|fast|lite|nano|haiku|luna|eco|free|turbo/.test(o.k)||(isT(o)&&blend(o)<=CHEAP)?['fast']:[]), ...(['deepseek','zhipu','qwen','moonshot','minimax','mistral','liquid','acestep'].includes(o.co)||o.k.includes('abliterated')?['open']:[])];
 models.forEach(o=>{ o.c=cats(o); CC[o.co]=(CC[o.co]||0)+1 });
 const NCO = Object.keys(CC).length;
 const snippet = id => `from openai import OpenAI
