@@ -40,7 +40,7 @@ const stat = s => { const [c, k] = STC[s] || STC[200]; return `<span class="st $
 
 /* ---- holat (localStorage) ---- */
 let st = load(), cur = '', fresh = null, busy = false, chat = [], tab = 'curl', amt = 200000, pid = newPid(), wasApp = false, tt = 0;
-function load() { try { const x = JSON.parse(localStorage.getItem(DB)); if (x && x.v === 1) return x } catch {} return null }
+function load() { try { const x = JSON.parse(localStorage.getItem(DB)); if (x && x.v === 2 && (x.reqs || []).every(r => by(r.m))) return x } catch {} return null }
 function save() { try { localStorage.setItem(DB, JSON.stringify(st)) } catch {} }
 function ensure() { if (!st && store.get(GONE) !== '1') { st = seed(); save() } }
 function rnd(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
@@ -50,7 +50,7 @@ function newPid() { return 'RSD-' + randStr(6, 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789
 async function sha(s) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') } catch { return null } }
 function seed() {
   const r = rnd(20261231), now = Date.now(), mid = new Date().setHours(0, 0, 0, 0);
-  const pick = ['claude-sonnet-5.6', 'gpt-6-luna', 'glm-5.3-flash', 'gemini-helium', 'gpt-6.3-astra', 'mistral-5-nano', 'qwen3.8-flash', 'grok-4.7', 'claude-opus-5.6', 'deepseek-v4.1-flash-1214'];
+  const pick = ['claude-sonnet-5.6', 'gpt-6-luna', 'glm-5.3-flash', 'gemini-helium', 'gpt-6.3-astra', 'mistral-5-0-nano', 'qwen3.8-flash', 'grok-4.7', 'claude-opus-5.6', 'deepseek-v4.1-flash-1214'].filter(k => by(k));
   const kid = 'k' + randStr(8).toLowerCase(), reqs = [];
   for (let n = 0; n < 150; n++) {
     const t = n < 7 ? mid + r() * Math.max(1, now - mid) : now - (0.04 + r() ** 1.3 * 29.4) * DAY;
@@ -60,7 +60,7 @@ function seed() {
   }
   reqs.sort((a, b) => b.t - a.t);
   const spent = reqs.reduce((a, x) => a + x.c, 0);
-  return { v: 1, user: { name: S().s_user, email: 'siz@example.com' }, bal: r2(210000 - spent),
+  return { v: 2, user: { name: S().s_user, email: 'siz@example.com' }, bal: r2(210000 - spent),
     keys: [{ id: kid, n: S().k_seed, mask: 'rsd-…' + randStr(4), h: null, c: now - 30 * DAY, l: reqs[0].t, s: 'a' }],
     reqs, tops: [{ t: now - 30 * DAY, a: 200000, b: 10000, id: newPid(), seed: 1 }], notif: { low: true, week: false, news: true }, pm: 'claude-sonnet-5.6' };
 }
@@ -71,7 +71,8 @@ $('ask').addEventListener('click', e => { if (e.target === $('ask')) $('ask').cl
 function toast(t) { let el = $('toast'); if (!el) { el = document.createElement('p'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el) } el.textContent = t; el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; clearTimeout(tt); tt = setTimeout(() => el.hidden = true, 3200) }
 async function copy(text, btn) { try { await navigator.clipboard.writeText(text); const o = btn.textContent; btn.textContent = S().copied; setTimeout(() => btn.textContent = o, 2200) } catch { toast(text) } }
 const vh = (h, p = '', side = '') => `<div class="vh"><div><h2 tabindex="-1">${h}</h2>${p ? `<p>${p}</p>` : ''}</div>${side}</div>`;
-const optModels = sel => Object.keys(CO).map(c => `<optgroup label="${CO[c].n}">${models.filter(o => o.co === c).map(o => `<option value="${o.k}"${o.k === sel ? ' selected' : ''}>${o.n} — ${num(o.p[0])} / ${num(o.p[1])} ${S().som}${R.off(o) ? ` (−${R.off(o).d}%)` : ''}</option>`).join('')}</optgroup>`).join('');
+const TEXT = models.filter(o => o.t === 'text');
+const optModels = sel => Object.keys(CO).filter(c => TEXT.some(o => o.co === c)).map(c => `<optgroup label="${CO[c].n}">${TEXT.filter(o => o.co === c).map(o => `<option value="${o.k}"${o.k === sel ? ' selected' : ''}>${o.n} — ${num(o.p[0])} / ${num(o.p[1])} ${S().som}${R.off(o) ? ` (−${R.off(o).d}%)` : ''}</option>`).join('')}</optgroup>`).join('');
 
 /* ---- koʻrinishlar ---- */
 const V = {
@@ -101,8 +102,8 @@ kalitlar() {
   <div class="card mt">${st.keys.length ? `<div class="scrollx"><table class="tbl" id="ktbl"><thead><tr><th>${S().k_name}</th><th>${S().k_key}</th><th>${S().k_created}</th><th>${S().k_last}</th><th>${S().k_st}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p>${S().k_none}</p>`}</div>`;
 },
 sinov() {
-  const act = st.keys.filter(k => k.s === 'a'), o = by(st.pm) || models[0];
-  return vh(S().pg_h, S().pg_p) + `<div class="chatw"><div>
+  const act = st.keys.filter(k => k.s === 'a'), o = TEXT.find(x => x.k === st.pm) || TEXT[0];
+  return vh(S().pg_h, `${S().pg_p} ${S().pg_only}`) + `<div class="chatw"><div>
     <div class="chat" id="chat" aria-live="polite">${chat.length ? chat.map(msgHtml).join('') : `<p class="empty">${S().pg_empty}</p>`}</div>
     <form class="send" id="pf"><textarea id="pq" rows="2" placeholder="${S().pg_ph}" aria-label="${S().pg_ph}"></textarea><button class="go" id="ps"${busy ? ' disabled' : ''}>${busy ? S().pg_stop : S().pg_send}</button></form>
     <p class="hint" id="pest"></p></div>
@@ -113,24 +114,25 @@ sinov() {
 },
 tariflar() {
   const tops = models.filter(o => R.off(o)).sort((a, b) => R.off(b).d - R.off(a).d).slice(0, 8);
+  const ucell = o => R.isT(o) ? `${num(o.p[0])} / ${num(o.p[1])}<small>${S().som} / ${S().u_mtok}</small>` : `${num(o.q[0].p)}<small>${S().som} / ${S()['u_' + o.q[0].u]}</small>`;
   return vh(S().pk_h, S().pk_p) + `<div class="pk">${PACKS.map((a, i) => `<div class="card"><h3>${S()['pk_n' + (i + 1)]}</h3><p class="big">${whole(a)}</p>
     <p class="bon${bonus(a) ? '' : ' n'}">${bonus(a) ? tr('pk_bonus', { b: whole(bonus(a)), p: bonusPct(a) }) : S().pk_nob}</p><p>${tr('pk_get', { t: whole(a + bonus(a)) })}</p>
     <a class="go${i === 1 ? '' : ' alt'}" href="#/kabinet/toldirish?a=${a}" data-pack="${a}">${S().pk_pick}</a></div>`).join('')}</div>
   <p class="hint">${S().pk_rule}</p>
-  <div class="card mt"><h3 class="t">${S().pk_table}</h3><div class="scrollx"><table class="tbl"><thead><tr><th>${S().th_m}</th><th class="n">${S().th_ri}</th><th class="n">${S().th_ro}</th><th class="n">${S().th_d}</th></tr></thead><tbody>
-    ${tops.map(o => `<tr><td><div class="mdl">${logo(lgo(o), o.n)}<button type="button" data-open="${o.k}">${o.n}</button></div></td><td class="n rg">${num(o.p[0])}</td><td class="n rg">${num(o.p[1])}</td><td class="n"><span class="off" style="margin:0">−${R.off(o).d}%</span></td></tr>`).join('')}</tbody></table></div>
-    <div class="row2 mt"><a class="go alt" href="#narxlar">${S().pk_link}</a><a class="go alt" href="#hisob">${S().calc_link}</a></div></div>
+  <div class="card mt"><h3 class="t">${S().pk_table}</h3><div class="scrollx"><table class="tbl"><thead><tr><th>${S().th_m}</th><th>${S().th_t}</th><th class="n">${S().th_r}</th><th class="n">${S().th_d}</th></tr></thead><tbody>
+    ${tops.map(o => `<tr><td><div class="mdl">${logo(lgo(o), o.n)}<button type="button" data-open="${o.k}">${o.n}</button></div></td><td class="ty">${S()['t_' + o.t]}</td><td class="n rg">${ucell(o)}</td><td class="n"><span class="off" style="margin:0">−${R.off(o).d}%</span></td></tr>`).join('')}</tbody></table></div>
+    <div class="row2 mt"><a class="go alt" href="#narxlar">${tr('pk_all', { n: models.length })}</a><a class="go alt" href="#hisob">${S().calc_link}</a></div></div>
   <div class="card mt"><h3 class="t">${S().pk_fh}</h3><p>${formula()}</p></div>`;
 },
 hujjatlar() {
-  const ex = { model: 'anthropic/claude-sonnet-5.6', o: by('claude-sonnet-5.6') };
+  const ex = { model: 'claude-sonnet-5.6', o: by('claude-sonnet-5.6') };
   const errs = [400, 401, 402, 404, 429, 500];
   return vh(S().dc_h, S().dc_p) +
   `<div class="card"><h3 class="t">${S().dc_base}</h3><pre class="code">${esc(C.API_URL)}</pre><p>${S().dc_base_n}</p></div>
   <div class="card mt"><h3 class="t">${S().dc_auth}</h3><p>${tr('dc_auth_p', { h: '<code>Authorization</code>' })}</p><pre class="code">Authorization: Bearer rsd-SIZNING_KALITINGIZ</pre></div>
   <div class="card mt"><h3 class="t">${tr('dc_chat', { e: '<code>POST /chat/completions</code>' })}</h3><div class="codeh"><div class="bar" role="group">${[['curl', 'curl'], ['py', 'Python'], ['js', 'JavaScript']].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${tab === k}">${n}</button>`).join('')}</div><button class="go alt" type="button" data-act="copyc" style="min-height:40px">${S().copy}</button></div><pre class="code" id="dcode">${esc(docCode(tab, ex.model))}</pre></div>
   <div class="card mt"><h3 class="t">${tr('dc_models', { e: '<code>GET /models</code>' })}</h3><p>${S().dc_models_p}</p><pre class="code">${esc(`curl ${C.API_URL}/models \\\n  -H "Authorization: Bearer rsd-SIZNING_KALITINGIZ"`)}</pre>
-    <pre class="code">${esc(JSON.stringify({ object: 'list', data: [{ id: ex.model, owned_by: 'anthropic', context_length: ex.o.x, pricing: { currency: 'UZS', input_per_1m: ex.o.p[0], output_per_1m: ex.o.p[1] } }] }, null, 2))}</pre></div>
+    <pre class="code">${esc(JSON.stringify({ object: 'list', data: [{ id: ex.model, type: 'text', owned_by: 'anthropic', context_length: ex.o.x, pricing: { currency: 'UZS', input_per_1m: ex.o.p[0], output_per_1m: ex.o.p[1] } }] }, null, 2))}</pre></div>
   <div class="card mt"><h3 class="t">${S().dc_err}</h3><div class="scrollx"><table class="tbl"><thead><tr><th>${S().dc_code}</th><th>${S().dc_desc}</th></tr></thead><tbody>${errs.map(c => `<tr><td class="mono">${c}</td><td>${S()['e' + c]}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="card mt"><h3 class="t">${S().pk_fh}</h3><p>${formula()}</p></div>`;
 },
@@ -230,7 +232,7 @@ function topCalc() {
 async function send(e) {
   e.preventDefault(); if (busy) return;
   const q = $('pq').value.trim(); if (!q) return $('pq').focus();
-  const o = by($('pm').value), key = st.keys.find(k => k.id === $('pk')?.value && k.s === 'a');
+  const o = TEXT.find(x => x.k === $('pm').value) || TEXT[0], key = st.keys.find(k => k.id === $('pk')?.value && k.s === 'a');
   if (!key) { $('pest').textContent = S().pg_nokey; return }
   const i = inTok(q), tpl = ['pg_r1', 'pg_r2', 'pg_r3'][st.reqs.length % 3], reply = tr(tpl, { m: o.n, q: q.length > 80 ? q.slice(0, 77) + '…' : q });
   const out = est(reply), c = cost(o, i, out);
@@ -252,7 +254,7 @@ async function send(e) {
 $('view').addEventListener('click', async e => {
   const t = e.target.closest('[data-act],[data-revoke],[data-tab],[data-amt]'); if (!t) return; const d = t.dataset;
   if (d.amt) { amt = +d.amt; $('ta').value = ''; document.querySelectorAll('[data-amt]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); return topCalc() }
-  if (d.tab) { tab = d.tab; document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); $('dcode').textContent = docCode(tab, 'anthropic/claude-sonnet-5.6'); return }
+  if (d.tab) { tab = d.tab; document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); $('dcode').textContent = docCode(tab, 'claude-sonnet-5.6'); return }
   if (d.revoke) { const k = st.keys.find(x => x.id === d.revoke); if (!k || k.s !== 'a') return;
     if (await ask(S().k_ask_h, tr('k_ask', { n: k.n }), S().k_ask_ok, S().no)) { k.s = 'r'; k.r = Date.now(); save(); render(false, true) } return }
   switch (d.act) {
