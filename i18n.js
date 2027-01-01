@@ -1,6 +1,6 @@
 /* Interfeys matnlari. Har bir yozuv KEYS tartibidagi massiv; {n}, {d}, {m} koʻrsatishda almashtiriladi.
    uz: lotin yozuvi, cyr: kirill yozuvi. */
-const KEYS='title h1 lead cta browse count upd dir sub search allo saved save cheap c_text c_ctx c_vision c_media c_cheap c_deal t_text t_image t_video t_speech t_sound u_mtok u_img u_sec u_kchar u_job per tl_img tl_standard tl_premium tl_all st_pricier st_mixed st_equal offa offb th_tier tiers pg_only ctx det empty reset more seeco close kits k1 k2 k3 k4 calc calcl note unit total som faq q1 a1 q2 a2 q3 a3 q4 a4 q5 a5 foot lang light dark step start3 s1h s1p signup soon next back s2h s2p s3h s3p code codeh copy copied mid io gs inm m_t m_i m_f m_a m_v hi date cab offt offi cmph cmpl cmps cmpo cmpe th_m th_c th_t th_r th_o th_d din cnote demo_open s3k upto offu pk_link calc_link pg_stop demo_note v_home v_keys v_pg v_price v_docs v_top v_set back_site nav o_h bal today d30 reqs tok spent okp topup_btn chart_h recent r_time r_model r_tok r_cost r_st none_req low_bal st_200 st_402 st_429 st_401 k_h k_p k_name k_ph k_new k_err k_once_h k_once k_done k_key k_created k_last k_st k_act k_rev k_revoke k_never k_none k_ask_h k_ask k_ask_ok no k_seed pg_h pg_p pg_model pg_key pg_nokey pg_ph pg_send pg_clear pg_est pg_meta pg_402 pg_empty pg_r1 pg_r2 pg_r3 you pg_bal pk_h pk_p pk_bonus pk_nob pk_get pk_pick pk_n1 pk_n2 pk_n3 pk_n4 pk_rule pk_table pk_all dc_h dc_p dc_base dc_base_n dc_auth dc_auth_p dc_chat dc_models dc_models_p dc_err dc_code dc_desc e400 e401 e402 e404 e429 e500 tp_h tp_p tp_s1 tp_s2 tp_s3 tp_s4 tp_how tp_amt tp_custom tp_min tp_sum tp_bonus tp_total tp_msg tp_msgt tp_tg tp_notg tp_demo tp_demo_n tp_ok tp_hist tp_none tp_seed tp_bon s_h s_prof s_name s_email s_save s_saved s_ename s_eemail s_view s_lang s_theme s_dark s_light s_notif n_low n_week n_new s_notif_n s_danger s_reset s_reset_p s_reset_ask s_reset_ok s_del s_del_p s_del_ask yes gone_h gone_p gone_new s_user'.split(' ');
+const KEYS='title h1 lead cta browse count upd dir sub search allo saved save cheap c_chat c_code c_think c_media c_fast c_open t_text t_image t_video t_speech t_sound u_mtok u_img u_sec u_kchar u_job per tl_img tl_standard tl_premium tl_all st_pricier st_mixed st_equal offa offb th_tier tiers pg_only ctx det empty reset more seeco close kits k1 k2 k3 k4 calc calcl note unit total som faq q1 a1 q2 a2 q3 a3 q4 a4 q5 a5 foot lang light dark step start3 s1h s1p signup soon next back s2h s2p s3h s3p code codeh copy copied mid io gs inm m_t m_i m_f m_a m_v hi date cab offt offi cmph cmpl cmps cmpo cmpe th_m th_c th_t th_r th_o th_d din cnote demo_open s3k upto offu pk_link calc_link pg_stop demo_note v_home v_keys v_pg v_price v_docs v_top v_set back_site nav o_h bal today d30 reqs tok spent okp topup_btn chart_h recent r_time r_model r_tok r_cost r_st none_req low_bal st_200 st_402 st_429 st_401 k_h k_p k_name k_ph k_new k_err k_once_h k_once k_done k_key k_created k_last k_st k_act k_rev k_revoke k_never k_none k_ask_h k_ask k_ask_ok no k_seed pg_h pg_p pg_model pg_key pg_nokey pg_ph pg_send pg_clear pg_est pg_meta pg_402 pg_empty pg_r1 pg_r2 pg_r3 you pg_bal pk_h pk_p pk_bonus pk_nob pk_get pk_pick pk_n1 pk_n2 pk_n3 pk_n4 pk_rule pk_table pk_all dc_h dc_p dc_base dc_base_n dc_auth dc_auth_p dc_chat dc_models dc_models_p dc_err dc_code dc_desc e400 e401 e402 e404 e429 e500 tp_h tp_p tp_s1 tp_s2 tp_s3 tp_s4 tp_how tp_amt tp_custom tp_min tp_sum tp_bonus tp_total tp_msg tp_msgt tp_tg tp_notg tp_demo tp_demo_n tp_ok tp_hist tp_none tp_seed tp_bon s_h s_prof s_name s_email s_save s_saved s_ename s_eemail s_view s_lang s_theme s_dark s_light s_notif n_low n_week n_new s_notif_n s_danger s_reset s_reset_p s_reset_ask s_reset_ok s_del s_del_p s_del_ask yes gone_h gone_p gone_new s_user'.split(' ');
 const T={
 uz:[
 "Rasadgoh — {n} ta AI model, bitta API kalit",
@@ -17,12 +17,12 @@ uz:[
 "Saqlangan",
 "Saqlash",
 "Arzonidan boshlab",
-"Matn",
-"1M+ kontekst",
-"Rasmni tushunadi",
-"Rasm, video, ovoz",
-"Tejamkor matn",
-"Chegirmali",
+"Suhbat",
+"Kod",
+"Fikrlash",
+"Rasm va ovoz",
+"Tez va arzon",
+"Ochiq vaznli",
 "Matn",
 "Rasm",
 "Video",
@@ -303,12 +303,12 @@ cyr:[
 "Сақланган",
 "Сақлаш",
 "Арзонидан бошлаб",
-"Матн",
-"1M+ контекст",
-"Расмни тушунади",
-"Расм, видео, овоз",
-"Тежамкор матн",
-"Чегирмали",
+"Суҳбат",
+"Код",
+"Фикрлаш",
+"Расм ва овоз",
+"Тез ва арзон",
+"Очиқ вазнли",
 "Матн",
 "Расм",
 "Видео",
