@@ -166,7 +166,7 @@ dialog.ask{width:min(440px,100% - 28px)}.ask form{padding:26px}.ask h2{font-size
 <section class="w hero">
   <div><h1 id="h1"></h1><p class="lead" id="lead"></p>
     <div class="cta"><button class="go" id="cta" type="button" data-i="cta"></button><a class="go alt" href="#all" data-i="browse"></a></div>
-    <p class="meta"><b id="n1"></b><br><b id="n3"></b></p></div>
+    <!-- hero stats removed --></div>
   <div class="show" id="gate"><img src="img/gate.webp" width="660" height="850" alt="" fetchpriority="high" draggable="false"></div>
   <canvas id="flow" aria-hidden="true"></canvas>
 </section>
@@ -376,8 +376,8 @@ function setLang(l){
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = S[e.dataset.i]);
   const [a,b]=tr('h1',{n:models.length}).split('|'); $('h1').innerHTML=`<span>${a}</span> <span>${b}</span>`;
   $('lead').textContent=tr('lead',{c:NCO-4}); $('s1p').textContent=tr('s1p',{n:models.length});
-  $('n1').textContent=tr('count',{n:models.length});void 0
-  const ol=offList(), top=Math.max(...ol.map(x=>x.d)), known=models.filter(o=>diff(o)).length; $('n3').textContent=tr('upto',{n:ol.length,d:top});
+  void 0
+  const ol=offList(), top=Math.max(...ol.map(x=>x.d)), known=models.filter(o=>diff(o)).length; void 0;
   $('cmpl').textContent=tr('cmpl',{k:known,n:ol.length,d:top,p:known-ol.length}); $('cnote').textContent=S.cnote;
   $('cq').placeholder=S.cmps; $('cq').setAttribute('aria-label',S.cmps);
   $('lang').value=lang; $('lang').setAttribute('aria-label',S.lang); $('x').setAttribute('aria-label',S.close);
